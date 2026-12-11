@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Wiki oficial de Factor Eclipse, manhwa de fantasía, acción e isekai creado por Liaz.">
+  <title>Factor Eclipse | Wiki oficial</title>
+  <style>
+    :root {
+      --bg: #090b16; --panel: #111629; --panel2: #171e35;
+      --gold: #e7bd62; --gold2: #ffdf91; --text: #edf0f8;
+      --muted: #a8b0c6; --purple: #a78bfa; --line: #29324d;
+      --green: #54d6a0; --red: #ed657b; --blue: #72b9f4;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+      radial-gradient(ellipse at 15% 0%, #282044 0, transparent 36%),
+      radial-gradient(ellipse at 90% 15%, #17294a 0, transparent 30%), var(--bg);
+      font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--gold2); text-decoration: none; }
+    a:hover { color: white; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: #090b16df; border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1180px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: var(--gold2); font-weight: 900; letter-spacing: 2px; white-space: nowrap; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 15px; font-size: .88rem; }
+    .navlinks a { color: var(--muted); }
+    .navlinks a:hover { color: var(--gold2); }
+    .hero {
+      min-height: 540px; display: grid; place-items: center; text-align: center;
+      padding: 90px 22px 80px; position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #0b0d1b66, #090b16f2),
+      radial-gradient(circle at center, #55402c 0, #1b1930 34%, #090b16 72%);
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+      border: 1px solid #e7bd6230; box-shadow: 0 0 90px #e7bd6215, inset 0 0 70px #e7bd6210;
+    }
+    .hero:after { width: 470px; height: 470px; border-color: #a78bfa22; transform: rotate(35deg); }
+    .hero-content { position: relative; z-index: 1; max-width: 850px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
+    h1 { margin: 12px 0; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1; letter-spacing: 5px; color: #fff4d8; text-shadow: 0 0 35px #e7bd6250; }
+    .subtitle { max-width: 700px; margin: 22px auto; color: #c4c9d8; font-size: 1.1rem; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; border: 1px solid #e7bd6270; color: var(--gold2); background: #e7bd6210; font-weight: 700; }
+    .btn.primary { background: linear-gradient(135deg, #d4a94e, #f3d58b); color: #171321; border: 0; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: -35px; position: relative; z-index: 2; }
+    .stat, .card { background: linear-gradient(145deg, #171e35, #101526); border: 1px solid var(--line); border-radius: 14px; }
+    .stat { padding: 19px; text-align: center; }
+    .stat strong { display: block; color: var(--gold2); font-size: 1.65rem; }
+    .stat span { color: var(--muted); font-size: .85rem; }
+    main { padding: 45px 0 75px; }
+    section { padding: 30px 0; scroll-margin-top: 78px; }
+    .section-title { color: var(--gold2); font-size: 1.75rem; margin: 0 0 8px; }
+    .section-intro { color: var(--muted); margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 22px; }
+    .card h3 { margin: 0 0 10px; color: #f5d995; }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; background: #101526; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: #1b2340; color: var(--gold2); font-size: .9rem; }
+    td { color: #d7dbea; }
+    tr:last-child td { border-bottom: 0; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 30px; font-size: .78rem; font-weight: 800; background: #e7bd6218; color: var(--gold2); }
+    .pill.purple { color: #c7b5ff; background: #a78bfa20; }
+    .pill.green { color: #7de7bb; background: #54d6a020; }
+    .pill.red { color: #ff9aaa; background: #ed657b20; }
+    .quote { border-left: 3px solid var(--gold); padding: 14px 18px; margin: 18px 0; background: #e7bd620d; color: #f0dfb9; font-style: italic; border-radius: 0 9px 9px 0; }
+    .timeline { border-left: 2px solid #665331; margin-left: 8px; padding-left: 22px; }
+    .episode { position: relative; margin: 0 0 22px; }
+    .episode:before { content: ""; position: absolute; left: -29px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px #e7bd6280; }
+    .episode h3 { margin: 0 0 5px; color: var(--gold2); font-size: 1.05rem; }
+    .episode p { margin: 0; color: var(--muted); }
+    .search { width: 100%; padding: 13px 15px; border-radius: 9px; border: 1px solid var(--line); color: white; background: #0e1425; margin: 10px 0 18px; outline: none; }
+    .search:focus { border-color: var(--gold); }
+    .taglist { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: .83rem; }
+    footer { border-top: 1px solid var(--line); padding: 30px 18px; text-align: center; color: var(--muted); background: #080a13; }
+    .footer-title { color: var(--gold2); font-weight: 900; letter-spacing: 2px; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 10px 14px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 480px; }
+    }
+    @media (max-width: 420px) { .stats { grid-template-columns: 1fr 1fr; } h1 { letter-spacing: 2px; } }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#inicio">FACTOR ECLIPSE</a>
+    <div class="navlinks">
+      <a href="#wiki">Wiki</a><a href="#historia">Historia</a><a href="#universo">Universo</a>
+      <a href="#poder">Poder</a><a href="#personajes">Personajes</a><a href="#capitulos">Capítulos</a>
+      <a href="#extras">Extras</a>
+    </div>
+  </nav>
+</header>
+
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">Una historia más allá de las dimensiones</div>
+    <h1>FACTOR<br>ECLIPSE</h1>
+    <p class="subtitle">Cinco amigos. Un mundo al borde de la extinción. Siete torres selladas. Y una amenaza que ya ha devorado universos.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#historia">Descubrir la historia</a>
+      <a class="btn" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Leer en Webtoon ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><strong>48</strong><span>Capítulos publicados</span></div>
+    <div class="stat"><strong>2</strong><span>Temporadas finalizadas</span></div>
+    <div class="stat"><strong>2</strong><span>OVAs</span></div>
+    <div class="stat"><strong>7</strong><span>Torres Selladas</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="wiki">
+    <h2 class="section-title">📖 Factor Eclipse Wiki</h2>
+    <p class="section-intro">Enciclopedia del universo de <strong>Factor Eclipse</strong>, manhwa coreano de fantasía, acción e isekai escrito e ilustrado por Liaz.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>📋 Ficha técnica</h3>
+        <p><b>Título original:</b> Factor Eclipse (팩터 이클립스)<br>
+        <b>Autor / Ilustrador:</b> Liaz<br>
+        <b>Géneros:</b> Isekai · Fantasía · Acción · Aventura · Shōnen<br>
+        <b>Demografía:</b> Shōnen / Seinen<br>
+        <b>Estado:</b> En emisión (Temporada 2 finalizada)<br>
+        <b>Publicación:</b> Webtoon, formato digital vertical<br>
+        <b>Ambientación:</b> Reino de Astraval · Continente de Elarion</p>
+      </article>
+      <article class="card">
+        <h3>🌌 Temas principales</h3>
+        <div class="taglist">
+          <span class="tag">Invocación interdimensional</span><span class="tag">Marea del Vacío</span>
+          <span class="tag">Siete Torres Selladas</span><span class="tag">Amistad</span>
+          <span class="tag">Bendiciones</span><span class="tag">Multiverso</span>
+          <span class="tag">Posibilidad vs. destino</span><span class="tag">Pérdida de humanidad</span>
+        </div>
+        <p class="muted">Temporada 1: capítulos 1–24 + OVA 1. Temporada 2: capítulos 25–48 + OVA 2.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2 class="section-title">📜 Sinopsis</h2>
+    <div class="quote">“Cinco amigos que pasaban la noche hablando sobre qué harían si terminaran en un isekai... terminaron descubriendo que la pregunta no era hipotética.”</div>
+    <p>Liaz, Jota, Mun, Dase y Ragda son cinco amigos unidos por los videojuegos que, sin previo aviso, son arrancados de su mundo y transportados al reino de Astraval. Allí, el General Gareth Valemont les revela una verdad devastadora: el continente de Elarion está siendo consumido por una calamidad conocida como la <b>Marea del Vacío</b>, una fuerza que ya ha devorado tres reinos completos y ante la cual los nativos no pueden luchar.</p>
+    <p>Los invocados no son héroes elegidos por los dioses ni leyendas profetizadas. Son personas con una posibilidad que los habitantes de Elarion no poseen. Su misión es explorar el mundo, crecer en poder, descubrir el origen de la Marea, localizar las Siete Torres Selladas y restaurar el Corazón del Mundo.</p>
+    <p>Antes de partir, cada uno debe pasar por la Ceremonia de Revelación ante la Santa Seraphina, donde el Altar de Revelación les otorgará una Bendición única. Lo que nadie sabe es que, entre las sombras, una versión alternativa de Liaz llamada <b>Zail</b> observa desde la Marea del Vacío… y ya ha destruido siete mundos antes que este.</p>
+  </section>
+
+  <section id="universo">
+    <h2 class="section-title">🌍 Universo</h2>
+    <div class="grid">
+      <article class="card"><h3>🗺️ Elarion</h3><p>Continente principal: un mundo de magia, reinos y criaturas que enfrenta su mayor amenaza en milenios. Contiene reinos, ciudades libres, imperios, territorios salvajes, mazmorras y ruinas antiguas.</p></article>
+      <article class="card"><h3>👑 Reino de Astraval</h3><p>Último gran bastión contra la Marea del Vacío. Fue el reino que orquestó la invocación. Está gobernado por el decimocuarto rey, Althur Von Astraval.</p><p><b>Instituciones:</b> Gremio de Aventureros (Alice Evergarden), Cuerpo Militar (Gareth Valemont), Torre Arcana (Heyker) y Santuario de la Luz (Seraphina).</p></article>
+      <article class="card"><h3>🌑 Marea del Vacío</h3><p>Calamidad aparecida hace 27 años. Consume tierra, elimina vida, desestabiliza la magia y deja ruinas. Su origen está vinculado a las Siete Torres Selladas y al Corazón del Mundo.</p></article>
+      <article class="card"><h3>🏰 Siete Torres Selladas</h3><p>Estructuras antiguas esparcidas por Elarion y creadas para proteger el continente. Restaurarlas es clave para detener la Marea del Vacío.</p></article>
+      <article class="card"><h3>🏛️ Confederación de Drakor</h3><p>Reino que invocó al héroe Zenryu. Es conocido por su entrenamiento militar extremo y opresivo; sus soldados temen profundamente a la Marea del Vacío.</p></article>
+      <article class="card"><h3>🌳 Imperio de Veridian</h3><p>Reino que invocó al héroe Buda. Está conectado con Astraval por una ruta comercial directa.</p></article>
+      <article class="card"><h3>🧛 Territorios de los Clanes Vampíricos</h3><p>Región gobernada por clanes vampíricos. Es el hogar del Clan Huppija, al que pertenecen Laiz, Nexis y Kevin. Los clanes fueron derrotados por una alianza rival.</p></article>
+    </div>
+  </section>
+
+  <section id="poder">
+    <h2 class="section-title">⚔️ Sistema de poder</h2>
+    <h3>🌟 Bendiciones del Destino</h3>
+    <p>Habilidades otorgadas por los dioses a los invocados a través del Altar de Revelación. No se eligen por mérito, sino por “posibilidad”, y evolucionan con el esfuerzo de su portador.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Rareza</th><th>Color</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>Común</td><td>Blanco</td><td>Habilidades básicas.</td></tr>
+        <tr><td>Poco Común</td><td style="color:#70d99b">Verde</td><td>Potencial versátil.</td></tr>
+        <tr><td>Rara</td><td style="color:#bd9cff">Violeta</td><td>Alto potencial específico.</td></tr>
+        <tr><td>Épica</td><td style="color:#f0c75e">Dorado</td><td>Extremadamente raras, de impacto histórico.</td></tr>
+        <tr><td>Legendaria</td><td style="color:#ff7188">Rojo</td><td>Míticas, pocas registradas.</td></tr>
+        <tr><td>Incalculable</td><td>???</td><td>Fuera de escala (solo Zail).</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid" style="margin-top:16px">
+      <article class="card"><h3>📚 Categorías</h3><p><b>Combate:</b> enfrentamiento directo.<br><b>Apoyo:</b> utilidad táctica, curación y rastreo.<br><b>Especial:</b> capacidades únicas fuera de la clasificación estándar.<br><b>Producción / Creación:</b> habilidades utilitarias.<br><b>Anomalía:</b> categoría reservada para entidades fuera del sistema, como Zail.</p></article>
+      <article class="card"><h3>🔮 Afinidades elementales</h3><p>⚡ Rayo: Liaz, Heyker<br>🌪️ Viento: Mun, Heyker, Buda<br>💧 Agua: Dase<br>🪨 Tierra: Ragda<br>🔥 Fuego: Zenryu, Heyker, Alice<br>✨ Luz Sagrada: Seraphina<br>🟣 Vacío / Rayo Oscuro: Zail<br>🟤 Múltiple: Heyker</p><p class="muted">Los casos con tres afinidades son extremadamente raros. Heyker es el único conocido en Astraval con triple afinidad.</p></article>
+    </div>
+  </section>
+
+  <section id="personajes">
+    <h2 class="section-title">👥 Personajes</h2>
+    <p class="section-intro">Grupo principal: Factor Eclipse. Rango actual: <span class="pill">C-</span> Objetivo: restaurar las Siete Torres y detener la Marea del Vacío.</p>
+    <input class="search" id="characterSearch" type="search" placeholder="Buscar personaje, habilidad, afinidad o arma...">
+    <div class="table-wrap"><table id="characterTable">
+      <thead><tr><th>Personaje</th><th>Edad</th><th>Rareza</th><th>Categoría</th><th>Bendición</th><th>Afinidad</th><th>Arma</th></tr></thead>
+      <tbody>
+        <tr><td>Liaz</td><td>20</td><td><span class="pill">Épica</span></td><td>Especial</td><td>Predicción de Segundos Futuros</td><td>Rayo</td><td>Nudilleras con dagas gemelas</td></tr>
+        <tr><td>Jota</td><td>20</td><td>Poco Común</td><td>Combate</td><td>Dominio Instintivo de un Arma</td><td>Ninguna</td><td>Espada larga</td></tr>
+        <tr><td>Mun</td><td>20</td><td>Rara</td><td>Especial</td><td>Almacenamiento de Energía</td><td>Viento</td><td>Lanza ligera</td></tr>
+        <tr><td>Dase</td><td>20</td><td>Poco Común</td><td>Apoyo</td><td>Aprendizaje Acelerado</td><td>Agua</td><td>Bastón mágico</td></tr>
+        <tr><td>Ragda</td><td>20</td><td>Rara</td><td>Combate</td><td>Percepción de Puntos Débiles</td><td>Tierra</td><td>Martillo de guerra</td></tr>
+        <tr><td>Zenryu</td><td>16</td><td>Rara</td><td>Combate</td><td>Fuerza Explosiva</td><td>Fuego</td><td>Katana</td></tr>
+        <tr><td>Buda</td><td>18</td><td>Rara</td><td>Apoyo</td><td>Marcador del Cazador</td><td>Viento</td><td>Arco compuesto + guitarra</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Para detalles completos de apariencia, personalidad y técnicas, consulta las fichas extendidas en la base de datos de personajes.</p>
+
+    <h3 style="margin-top:28px">🟣 Personajes importantes</h3>
+    <div class="grid">
+      <article class="card"><h3>Alice Evergarden — Maestra del Gremio</h3><p><b>Edad:</b> 23 años · <b>Afinidad:</b> Fuego · <b>Arma:</b> Estoque mágico.</p><p>Hija del antiguo líder del gremio. Heredó el cargo tras la muerte de su padre durante una operación contra una grieta de alto nivel. Tiene un interés romántico mutuo aún no declarado con Liaz. Zail la confundió con alguien importante de su mundo original: su “Alice”, hija del Rey Demonio.</p></article>
+      <article class="card"><h3>Heyker — Archimago</h3><p><b>Edad:</b> 23 años (aparenta menos) · <b>Altura:</b> 1.85 m · <b>Afinidades:</b> Fuego, Viento y Rayo.</p><p>El Archimago más joven de la historia de Astraval. Revolucionó teorías mágicas y es uno de los magos más poderosos de Elarion. Huérfano de guerra, ingresó a la Academia Arcana a los 8 años y fue nombrado Archimago a los 17 gracias al apoyo de Gareth.</p></article>
+      <article class="card"><h3>Seraphina — Santa</h3><p><b>Cargo:</b> Santa del Reino de Astraval · <b>Afinidad:</b> Luz Sagrada.</p><p>Domina la curación avanzada, la purificación y las barreras defensivas de alto nivel. Dirige el Santuario de la Luz.</p></article>
+      <article class="card"><h3>Gareth Valemont — General</h3><p><b>Cargo:</b> Gran General de Astraval.</p><p>Supervisó el entrenamiento inicial de Factor Eclipse y fue responsable del ascenso de Heyker a Archimago.</p></article>
+    </div>
+    <h3 style="margin-top:28px">🟪 Antagonistas y entidades</h3>
+    <div class="grid">
+      <article class="card"><h3>🟣 Zail — La Sombra de Liaz</h3><p><b>Naturaleza:</b> Entidad interdimensional · Anomalía.<br><b>Rareza:</b> Incalculable.<br><b>Afinidad:</b> Rayo Oscuro / Vacío.</p><p>Versión alternativa de Liaz procedente de otro universo. Perdió todo en su mundo original, incluida su “Alice”, hija del Rey Demonio; destruyó su universo y aprendió a viajar entre dimensiones. Elarion es el octavo universo que visita.</p><p><b>Habilidades:</b> aparecer en sueños, percibir observadores externos (rompe la cuarta pared) y corromper la magia dorada de Liaz. Su poder es aproximadamente diez veces superior al de Heyker, aunque solo pudo filtrar una fracción a través de la grieta dimensional.</p></article>
+      <article class="card"><h3>🧛 Laiz Huppija — El Híbrido</h3><p><b>Naturaleza:</b> Vampiro / no-muerto híbrido · Anomalía dimensional.<br><b>Afinidad:</b> Magia druídica + energía de no-muerto.</p><p>Miembro menor del Clan Huppija. Tras ser maldecido por el nigromante ancestral “The Master”, su sangre vampírica y la muerte impuesta coexisten en él. Sobrevivió enfrentándose durante tiempo indefinido a un dragón legendario en una cámara, perdiendo gradualmente sus emociones. Emergió por una grieta dimensional en el frente de batalla.</p><p><b>Compañero:</b> Pablo, un oso invocado mediante su magia druídica.</p></article>
+    </div>
+  </section>
+
+  <section id="capitulos">
+    <h2 class="section-title">📚 Capítulos y temporadas</h2>
+    <p class="section-intro">48 capítulos publicados y 2 OVAs. La siguiente cronología resume los arcos y acontecimientos principales.</p>
+    <h3>📖 Temporada 1 — Capítulos 1–24 + OVA 1</h3>
+    <div class="timeline">
+      <div class="episode"><h3>Arco 1 — Invocación (Caps. 1–3)</h3><p><b>Cap. 1 — Invocados?:</b> Los cinco amigos llegan a Astraval y Gareth les revela la verdad sobre la Marea del Vacío.<br><b>Cap. 2 — Selección:</b> Ceremonia de Revelación; cada miembro recibe su bendición.<br><b>Cap. 3 — Conexión:</b> Los cinco procesan lo ocurrido y deciden sus planes iniciales.</p></div>
+      <div class="episode"><h3>Arco 2 — Entrenamiento (Caps. 4–10)</h3><p>Presentación de Heyker y evaluación de afinidades elementales (4–5); recorrido por Astraval con Leon Hart y elección de armas (6–7); entrenamiento con instructores y evaluación de coordinación grupal (8–10).</p></div>
+      <div class="episode"><h3>Arco 3 — Magia y Técnicas (Caps. 11–12)</h3><p><b>Cap. 11 — Magia:</b> Heyker enseña las primeras técnicas: Demonio de Batalla del Rayo (Liaz), Paso del Vendaval (Mun), Biblioteca Fluida (Dase), Fortaleza de Piedra (Ragda) y refuerzo de maná (Jota).<br><b>Cap. 12 — Despedida:</b> El Rey Althur habla sobre las Siete Torres y Leon se despide como guía.</p></div>
+      <div class="episode"><h3>Arco 4 — Primeros Pasos (Caps. 13–17)</h3><p><b>Cap. 13 — Gremio:</b> Registro como aventureros de Rango D- y encuentro con Alice Evergarden.<br><b>Caps. 15–17 — Sobreesfuerzo:</b> Primera misión contra goblins y aparición de un Hobgoblin. Liaz agota su maná al salvar a Jota. En la enfermería, Alice explica los límites de las habilidades y revela su trasfondo; Heyker realiza una visita médica humorística. El grupo aprende a coordinarse sin depender solo de Liaz.</p></div>
+      <div class="episode"><h3>Arco 5 — Sueños y Entidades (Caps. 18–24)</h3><p>Liaz sueña con una ciudad destruida y una figura idéntica a él. Zail revela que es una versión alternativa que perdió todo y destruye mundos. Heyker y Alice entran en el sueño de Liaz mediante una poción. Zail pide que le entreguen a la Alice de este mundo; los tres se niegan. En el Cap. 24, el grupo acepta una misión de escolta de caravana.</p></div>
+    </div>
+    <article class="card"><h3>📽️ OVA 1 — Heyker: Origen del Archimago</h3><p>Cuenta la historia de Heyker: de huérfano de guerra a los 7 años, su ingreso a la Academia Arcana, la revelación de su triple afinidad a los 13 años —que destruye tres pisos de la academia— y su nombramiento como Archimago a los 17 gracias al apoyo de Gareth.</p></article>
+
+    <h3 style="margin-top:34px">📖 Temporada 2 — Capítulos 25–48 + OVA 2</h3>
+    <div class="timeline">
+      <div class="episode"><h3>Arco 6 — Nuevos Miembros (Caps. 25–34)</h3><p>En los capítulos 30–31 llega Zenryu, de 16 años y procedente de Drakor. Su dinámica con Mun es caótica. Zail revela que su poder es diez veces superior al de Heyker, pero solo pudo filtrar una fracción por la grieta. En los capítulos 32–34, el grupo recibe una misión de Rango C- contra Lobos Carmesí. Zenryu cuenta que escapó del entrenamiento opresivo de Drakor.</p></div>
+      <div class="episode"><h3>Arco 7 — Grietas Evolucionando (Caps. 35–39)</h3><p>El grupo descubre una grieta del Vacío oculta. Zail ordena telepáticamente a Liaz: “Rómpela”. Ragda destruye el núcleo. Heyker alerta a los reinos y decide investigar antes de consultar a Zail. Mun y Zenryu bromean sobre Liaz y Alice; para distraer al grupo, Liaz elige una misión de gólems en las montañas del norte.</p></div>
+      <div class="episode"><h3>Arco 8 — La Amenaza del Gólem (Caps. 40–44)</h3><p>Aparece un Gólem de Hierro anormal de Rango B+ que abre una grieta y hace emerger tres copias menores. Factor Eclipse coordina la destrucción de los núcleos. Tras acampar, llega Buda, quien se había perdido durante tres días. Heyker plantea que Liaz podría funcionar inconscientemente como un radar de grietas.</p></div>
+      <div class="episode"><h3>Arco 9 — El Frente y el Híbrido (Caps. 45–48)</h3><p>Heyker y Liaz viajan a la frontera para probar la teoría del radar. Conocen al Comandante Seiya y observan tres grietas críticas. En el Cap. 48, una grieta colapsa y emerge Laiz Huppija, un híbrido vampiro/no-muerto. La grieta dispara energía púrpura hacia Laiz y este pierde el control. Zail advierte que no deben matarlo, sino retenerlo. La grieta colapsa por la sobrecarga de poder entre realidades.</p></div>
+    </div>
+    <article class="card"><h3>📽️ OVA 2 — Huppija: Origen de Laiz</h3><p>Cuenta la caída del Clan Huppija, la historia de los hermanos Nexis, Kevin y Laiz, el encuentro de Laiz con The Master y la maldición que hace coexistir su sangre vampírica con la muerte. Tras sobrevivir durante tiempo indefinido frente a un dragón legendario y perder gradualmente sus emociones, Laiz emerge por una grieta en el frente de batalla de Elarion.</p></article>
+  </section>
+
+  <section id="relaciones">
+    <h2 class="section-title">🔗 Relaciones entre personajes</h2>
+    <div class="grid">
+      <article class="card"><h3>Vínculos centrales</h3><p><b>Liaz ↔ Alice:</b> interés romántico mutuo aún no declarado.<br><b>Liaz ↔ Zail:</b> espejo oscuro; mismo origen, destinos opuestos.<br><b>Liaz ↔ Laiz:</b> otra versión alternativa, con un destino completamente distinto.<br><b>Dase ↔ Heyker:</b> relación mentor-aprendiz; Heyker ve potencial en Dase.<br><b>Laiz ↔ Nexis / Kevin:</b> hermanos separados tras la maldición.</p></article>
+      <article class="card"><h3>Dinámica de Factor Eclipse</h3><p><b>Liaz:</b> líder.<br><b>Jota:</b> sublíder.<br><b>Mun:</b> alivio cómico.<br><b>Dase:</b> estratega.<br><b>Ragda:</b> tanque.<br><b>Zenryu:</b> punta de lanza.<br><b>Buda:</b> arquero.</p><p>Factor Eclipse es un grupo cohesionado desde su mundo original: amigos de videojuegos antes que héroes.</p></article>
+    </div>
+  </section>
+
+  <section id="temas">
+    <h2 class="section-title">🧩 Temas recurrentes</h2>
+    <div class="grid">
+      <article class="card"><h3>Amistad como ancla</h3><p>Los protagonistas no son héroes elegidos por destino, sino amigos que decidieron luchar juntos.</p></article>
+      <article class="card"><h3>Posibilidad vs. destino</h3><p>Las bendiciones no definen el valor de una persona; solo otorgan posibilidades.</p></article>
+      <article class="card"><h3>El costo de la invocación</h3><p>El reino reconoce que arrancó a estas personas de su hogar. No son herramientas.</p></article>
+      <article class="card"><h3>Espejos oscuros</h3><p>Zail y Laiz representan caminos distintos de lo que Liaz podría llegar a ser si pierde todo.</p></article>
+      <article class="card"><h3>Evolución</h3><p>Las habilidades son semillas. El esfuerzo define su crecimiento.</p></article>
+      <article class="card"><h3>Narrativa y humanidad</h3><p>Zail percibe a los observadores externos y cuestiona la narrativa. La maldición de Laiz alteró su cuerpo y borró gradualmente sus emociones.</p></article>
+    </div>
+  </section>
+
+  <section id="extras">
+    <h2 class="section-title">🎨 Estilo visual y curiosidades</h2>
+    <div class="grid">
+      <article class="card"><h3>Estilo visual</h3><p>Manhwa coreano de fantasía premium: renderizado semirrealista, líneas limpias y afiladas, sombreado con degradados suaves e iluminación cinematográfica cálida. Paleta distintiva por personaje: dorado para Liaz, púrpura siniestro para Zail, esmeralda para Mun y carmesí para Zenryu. Los uniformes de Factor Eclipse tienen base negra y ribetes según la afinidad.</p></article>
+      <article class="card"><h3>📌 Trivia</h3><ul>
+        <li>Los cinco protagonistas originales tienen 20 años y eran amigos antes de la invocación.</li>
+        <li>Heyker y Alice tienen 23 años.</li><li>Heyker (1.85 m) es el personaje más alto; Ragda (1.83 m), el más alto del grupo estudiantil original.</li>
+        <li>Dase y Mun comparten altura: 1.78 m.</li><li>Zenryu tiene 16 años y es el miembro más joven.</li>
+        <li>Buda tiene 18 años y llegó tres días tarde porque se perdió.</li>
+        <li>Zail es la única entidad con rareza Incalculable y categoría Anomalía.</li>
+        <li>Jota es el único miembro principal sin afinidad mágica.</li>
+        <li>Alice es la única mujer del cast principal.</li>
+        <li>Ragda tiene el récord de menor cantidad de palabras por capítulo.</li>
+        <li>Mun es el único con capa trasera dividida, diseñada para fluir con el viento.</li>
+        <li>Zail puede percibir a los lectores y romper la cuarta pared.</li>
+        <li>Heyker destruyó tres pisos de la Academia Arcana al descubrir su triple afinidad a los 13 años.</li>
+        <li>Buda habla con acento español de España como broma cuando conoce al grupo.</li>
+        <li>Mun + Zenryu son considerados una “amenaza nacional” por el resto del grupo.</li>
+      </ul></article>
+    </div>
+    <div class="quote">“La historia de los cinco héroes invocados acababa de comenzar.”<br>— Narrador, final del Capítulo 2</div>
+    <div class="quote">“No intentes matarlo, solo retenlo.”<br>— Zail, final del Capítulo 48 (Fin de Temporada 2)</div>
+    <h3>🏷️ Categorías</h3>
+    <div class="taglist">
+      <span class="tag">Manhwa</span><span class="tag">Isekai</span><span class="tag">Fantasía</span><span class="tag">Acción</span>
+      <span class="tag">Factor Eclipse</span><span class="tag">Elarion</span><span class="tag">Marea del Vacío</span>
+      <span class="tag">Sistema de Bendiciones</span><span class="tag">Liaz (autor)</span><span class="tag">Webtoon</span>
+      <span class="tag">Multiverso</span><span class="tag">Zail</span><span class="tag">Clan Huppija</span>
+    </div>
+  </section>
+
+  <section id="lectura">
+    <h2 class="section-title">🔗 Enlaces oficiales</h2>
+    <div class="grid">
+      <article class="card"><h3>📖 Leer Factor Eclipse</h3><p>Publicación digital en Webtoon Canvas.</p><a class="btn primary" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Abrir Webtoon ↗</a></article>
+      <article class="card"><h3>📚 Novela de Factor Eclipse</h3><p>Carpeta de la novela alojada en Google Drive.</p><a class="btn" href="https://drive.google.com/drive/folders/1zovTlpUEe9cAWRmCphqZRW9B8EmrAyQd?usp=sharing" target="_blank" rel="noopener">Abrir novela ↗</a></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-title">FACTOR ECLIPSE</div>
+  <p>Wiki creada por Liaz · Universo original de Factor Eclipse</p>
+  <p>“La historia de los cinco héroes invocados acababa de comenzar.”</p>
+  <small>Este sitio es una página informativa del proyecto. Todos los personajes y elementos originales pertenecen a su autor.</small>
+</footer>
+
+<script>
+  const searchInput = document.getElementById("characterSearch");
+  const rows = document.querySelectorAll("#characterTable tbody tr");
+  searchInput.addEventListener("input", () => {
+    const term = searchInput.value.toLocaleLowerCase("es");
+    rows.forEach(row => {
+      row.style.display = row.innerText.toLocaleLowerCase("es").includes(term) ? "" : "none";
+    });
+  });
+</script>
+</body>
+</html>
