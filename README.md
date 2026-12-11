@@ -24,6 +24,7 @@ Liaz, Jota, Mun, Dase y Ragda son cinco amigos unidos por los videojuegos que, s
 Los invocados no son héroes elegidos por los dioses ni leyendas profetizadas. Son personas con una posibilidad que los habitantes de Elarion no poseen. Su misión: explorar el mundo, crecer en poder, descubrir el origen de la Marea, localizar las Siete Torres Selladas y restaurar el Corazón del Mundo.
 Antes de partir, cada uno debe pasar por la Ceremonia de Revelación ante la Santa Seraphina, donde el Altar de Revelación les otorgará una Bendición única: una habilidad que definirá su rol en la batalla que se avecina.
 Lo que nadie sabe es que entre las sombras, una versión alternativa de Liaz llamada Zail observa desde la Marea del Vacío... y ya ha destruido siete mundos antes que este.
+
 🌍 Universo
 🗺️ Elarion
 Continente principal donde se desarrolla la historia. Un mundo de magia, reinos y criaturas que enfrenta su mayor amenaza en milenios. Existen numerosos reinos, ciudades libres, imperios, territorios salvajes, mazmorras y ruinas antiguas.
@@ -37,14 +38,19 @@ El reino que orquestó la invocación de los héroes. Gobernado por el Rey Althu
 
 🌑 La Marea del Vacío
 Calamidad aparecida hace 27 años. Consume tierra, elimina vida, desestabiliza la magia y deja tras de sí solo ruinas. Los nativos de Elarion no pueden enfrentarla en su raíz; solo los invocados de otros mundos poseen la capacidad de hacerlo. Su origen está vinculado a las Siete Torres Selladas y al Corazón del Mundo.
+
 🏰 Las Siete Torres Selladas
 Estructuras antiguas esparcidas por Elarion creadas para proteger el continente. Su restauración es clave para detener la Marea del Vacío. Varias fueron perdidas durante la expansión de la calamidad.
+
 🏛️ Confederación de Drakor
 Reino que invocó al héroe Zenryu. Conocido por su entrenamiento militar extremo y opresivo. Sus soldados le temen profundamente a la Marea del Vacío.
+
 🌳 Imperio de Veridian
 Reino que invocó al héroe Buda. Conectado con Astraval por una ruta comercial directa.
+
 🗡️ Territorios de los Clanes Vampíricos
 Región gobernada por clanes vampíricos, hogar del Clan Huppija (al que pertenecen Laiz, Nexis y Kevin). Antiguamente poderosos, fueron derrotados por una alianza de clanes rivales.
+
 ⚔️ Sistema de Poder
 🌟 Bendiciones del Destino
 Habilidades otorgadas por los dioses a los invocados a través del Altar de Revelación. No son elegidas por mérito, sino por "posibilidad". Evolucionan con el esfuerzo del portador.
