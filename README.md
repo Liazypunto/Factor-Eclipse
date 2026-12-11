@@ -1,4 +1,4 @@
-<meta name="google-site-verification" content="mppcSk-nFU_IUqSKeUKFFBO7PydMybfS2KNx0rKh3SM" />
+
 📖 Factor Eclipse Wiki
 Factor Eclipse es un manhwa coreano de fantasía, acción e isekai escrito e ilustrado por Liaz. La historia sigue a un grupo de amigos invocados desde otro mundo al continente de Elarion, donde deben enfrentar la Marea del Vacío y restaurar las Siete Torres Selladas para salvar un mundo al borde de la extinción.
 📋 Ficha Técnica
