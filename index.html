@@ -138,7 +138,24 @@
   </style>
 </head>
 <body>
-<header class="hero" id="inicio">
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#inicio" onclick="cerrarTodo()">FACTOR ECLIPSE</a>
+    <div class="navlinks">
+      <a onclick="irASeccion('inicio')">Inicio</a>
+      <a onclick="irASeccion('wiki')">Wiki</a>
+      <a onclick="irASeccion('historia')">Historia</a>
+      <a onclick="irASeccion('universo')">Universo</a>
+      <a onclick="irASeccion('poder')">Poder</a>
+      <a onclick="irASeccion('personajes')">Personajes</a>
+      <a onclick="irASeccion('capitulos')">Capítulos</a>
+      <a onclick="abrirBiblioteca()">📚 Biblioteca</a>
+    </div>
+  </nav>
+</header>
+
+<div id="main-view">
+  <header class="hero" id="inicio">
   <div class="hero-content">
     <div class="eyebrow">Una historia más allá de las dimensiones</div>
     <h1>FACTOR<br />ECLIPSE</h1>
@@ -149,19 +166,6 @@
     </div>
   </div>
 </header>
-
-<div id="main-view">
-  <header class="hero" id="inicio">
-    <div class="hero-content">
-      <div class="eyebrow">Una historia más allá de las dimensiones</div>
-      <h1>FACTOR<br />ECLIPSE</h1>
-      <p class="subtitle">Cinco amigos. Un mundo al borde de la extinción. Siete torres selladas. Y una amenaza que ya ha devorado universos.</p>
-      <div class="buttons">
-        <a class="btn primary" onclick="abrirBiblioteca()">📚 Leer ahora</a>
-        <a class="btn" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Leer en Webtoon ↗</a>
-      </div>
-    </div>
-  </header>
 
   <div class="wrap">
     <div class="stats">
