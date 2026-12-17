@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b16">
-  <meta name="description" content="Wiki oficial de Factor Eclipse, manhwa de fantasía, acción e isekai creado por Liaz.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b16" />
+  <meta name="description" content="Wiki oficial de Factor Eclipse, novela de fantasía, acción e isekai creado por Liaz." />
   <title>Factor Eclipse | Wiki oficial</title>
   <style>
     :root {
@@ -32,7 +32,7 @@
     }
     .brand { color: var(--gold2); font-weight: 900; letter-spacing: 2px; white-space: nowrap; }
     .navlinks { display: flex; flex-wrap: wrap; gap: 15px; font-size: .88rem; }
-    .navlinks a { color: var(--muted); }
+    .navlinks a { color: var(--muted); cursor: pointer; }
     .navlinks a:hover { color: var(--gold2); }
     .hero {
       min-height: 540px; display: grid; place-items: center; text-align: center;
@@ -51,7 +51,7 @@
     h1 { margin: 12px 0; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1; letter-spacing: 5px; color: #fff4d8; text-shadow: 0 0 35px #e7bd6250; }
     .subtitle { max-width: 700px; margin: 22px auto; color: #c4c9d8; font-size: 1.1rem; }
     .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; border: 1px solid #e7bd6270; color: var(--gold2); background: #e7bd6210; font-weight: 700; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; border: 1px solid #e7bd6270; color: var(--gold2); background: #e7bd6210; font-weight: 700; cursor: pointer; }
     .btn.primary { background: linear-gradient(135deg, #d4a94e, #f3d58b); color: #171321; border: 0; }
     .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: -35px; position: relative; z-index: 2; }
@@ -66,274 +66,519 @@
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .card { padding: 22px; }
     .card h3 { margin: 0 0 10px; color: #f5d995; }
-    .card p:last-child { margin-bottom: 0; }
     .muted { color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 30px; font-size: .78rem; font-weight: 800; background: #e7bd6218; color: var(--gold2); }
+    .quote { border-left: 3px solid var(--gold); padding: 14px 18px; margin: 18px 0; background: #e7bd620d; color: #f0dfb9; font-style: italic; border-radius: 0 9px 9px 0; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; min-width: 650px; background: #101526; }
     th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
     th { background: #1b2340; color: var(--gold2); font-size: .9rem; }
     td { color: #d7dbea; }
     tr:last-child td { border-bottom: 0; }
-    .pill { display: inline-block; padding: 3px 9px; border-radius: 30px; font-size: .78rem; font-weight: 800; background: #e7bd6218; color: var(--gold2); }
-    .pill.purple { color: #c7b5ff; background: #a78bfa20; }
-    .pill.green { color: #7de7bb; background: #54d6a020; }
-    .pill.red { color: #ff9aaa; background: #ed657b20; }
-    .quote { border-left: 3px solid var(--gold); padding: 14px 18px; margin: 18px 0; background: #e7bd620d; color: #f0dfb9; font-style: italic; border-radius: 0 9px 9px 0; }
-    .timeline { border-left: 2px solid #665331; margin-left: 8px; padding-left: 22px; }
-    .episode { position: relative; margin: 0 0 22px; }
-    .episode:before { content: ""; position: absolute; left: -29px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px #e7bd6280; }
-    .episode h3 { margin: 0 0 5px; color: var(--gold2); font-size: 1.05rem; }
-    .episode p { margin: 0; color: var(--muted); }
-    .search { width: 100%; padding: 13px 15px; border-radius: 9px; border: 1px solid var(--line); color: white; background: #0e1425; margin: 10px 0 18px; outline: none; }
-    .search:focus { border-color: var(--gold); }
-    .taglist { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: .83rem; }
-    footer { border-top: 1px solid var(--line); padding: 30px 18px; text-align: center; color: var(--muted); background: #080a13; }
-    .footer-title { color: var(--gold2); font-weight: 900; letter-spacing: 2px; }
+    #biblioteca-view { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 999; overflow-y: auto; }
+    #biblioteca-view.active { display: block; }
+    .biblioteca-header {
+      position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(16px);
+      background: #090b16f5; border-bottom: 1px solid var(--line);
+      padding: 15px 22px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .biblioteca-title { color: var(--gold2); font-weight: 900; letter-spacing: 2px; font-size: 1.2rem; }
+    .biblioteca-close { background: var(--panel2); color: var(--gold2); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .biblioteca-close:hover { background: var(--gold); color: #090b16; }
+    .biblioteca-content { max-width: 1000px; margin: 0 auto; padding: 40px 22px 80px; }
+    .temporada-bloque { margin-bottom: 30px; background: linear-gradient(145deg, #171e35, #101526); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .temporada-titulo {
+      color: var(--gold2); font-size: 1.4rem; margin: 0; padding: 20px 25px;
+      border-bottom: 1px solid var(--line); cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; transition: background 0.2s; user-select: none;
+    }
+    .temporada-titulo:hover { background: #1b2340; }
+    .temporada-titulo .toggle-icon { font-size: 1.2rem; color: var(--gold); transition: transform 0.3s; }
+    .temporada-titulo.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .temporada-contenido { padding: 25px; max-height: 5000px; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+    .temporada-contenido.collapsed { max-height: 0; padding-top: 0; padding-bottom: 0; }
+    .arco-bloque { margin-bottom: 25px; }
+    .arco-bloque:last-child { margin-bottom: 0; }
+    .arco-titulo { color: var(--purple); font-size: 1.15rem; margin: 0 0 12px; font-weight: 700; }
+    .arco-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .cap-item { background: #101526; border: 1px solid var(--line); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .cap-item:hover { background: #1b2340; border-left-color: var(--gold2); transform: translateX(3px); }
+    .cap-num { color: var(--gold2); font-weight: 800; font-size: 0.9rem; }
+    .cap-nombre { color: var(--text); font-size: 1rem; margin-top: 2px; }
+    #lector-view { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 1100; overflow-y: auto; }
+    #lector-view.active { display: block; }
+    .lector-header { position: sticky; top: 0; z-index: 1101; backdrop-filter: blur(16px); background: #090b16f5; border-bottom: 1px solid var(--line); padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .lector-title { color: var(--gold2); font-weight: 700; font-size: 1.1rem; }
+    .lector-controls { display: flex; gap: 10px; }
+    .lector-btn { background: var(--panel2); color: var(--gold2); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+    .lector-btn:hover { background: var(--gold); color: #090b16; border-color: var(--gold); }
+    .lector-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .lector-content { max-width: 800px; margin: 0 auto; padding: 40px 22px; font-size: 1.15rem; line-height: 1.9; color: #d7dbea; }
+    .lector-content h2 { color: var(--gold2); font-size: 2.2rem; margin-bottom: 10px; text-align: center; }
+    .lector-content .capitulo-meta { text-align: center; color: var(--muted); margin-bottom: 40px; font-style: italic; font-size: 1rem; }
+    .lector-content p { margin-bottom: 1.5rem; text-align: justify; }
+    .lector-content .dialogo { color: var(--gold2); font-weight: 600; }
+    .lector-content .narrador { color: #b0b0c0; font-style: italic; }
+    .lector-footer { max-width: 800px; margin: 40px auto 0; padding: 25px; background: linear-gradient(145deg, #171e35, #101526); border: 1px solid var(--line); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .lector-footer-info { color: var(--muted); font-size: 0.9rem; font-style: italic; text-align: center; flex: 1; min-width: 150px; }
+    .lector-footer-info strong { color: var(--gold2); font-style: normal; }
+    .lector-footer-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .lector-footer .lector-btn { padding: 10px 18px; font-size: 0.95rem; }
+    .lector-separador { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 30px 0 10px; opacity: 0.5; }
+    .lector-fin-texto { text-align: center; color: var(--muted); font-style: italic; margin-bottom: 20px; font-size: 0.95rem; }
+    footer { border-top: 1px solid var(--line); padding: 30px 18px; text-align: center; color: var(--muted); background: #080a13; margin-top: 50px; }
     @media (max-width: 760px) {
       .nav { align-items: flex-start; flex-direction: column; }
-      .navlinks { gap: 10px 14px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
-      .hero { min-height: 480px; }
+      .arco-lista { grid-template-columns: 1fr; }
+      .lector-footer { flex-direction: column; align-items: stretch; text-align: center; }
+      .lector-footer-controls { justify-content: center; }
     }
-    @media (max-width: 420px) { .stats { grid-template-columns: 1fr 1fr; } h1 { letter-spacing: 2px; } }
   </style>
 </head>
 <body>
 <header class="topbar">
   <nav class="nav">
-    <a class="brand" href="#inicio">FACTOR ECLIPSE</a>
+    <a class="brand" href="#inicio" onclick="cerrarTodo()">FACTOR ECLIPSE</a>
     <div class="navlinks">
-      <a href="#wiki">Wiki</a><a href="#historia">Historia</a><a href="#universo">Universo</a>
-      <a href="#poder">Poder</a><a href="#personajes">Personajes</a><a href="#capitulos">Capítulos</a>
-      <a href="#extras">Extras</a>
+      <a onclick="irASeccion('inicio')">Inicio</a>
+      <a onclick="irASeccion('wiki')">Wiki</a>
+      <a onclick="irASeccion('historia')">Historia</a>
+      <a onclick="irASeccion('universo')">Universo</a>
+      <a onclick="irASeccion('poder')">Poder</a>
+      <a onclick="irASeccion('personajes')">Personajes</a>
+      <a onclick="irASeccion('capitulos')">Capítulos</a>
+      <a onclick="abrirBiblioteca()">📚 Biblioteca</a>
     </div>
   </nav>
 </header>
 
-<header class="hero" id="inicio">
-  <div class="hero-content">
-    <div class="eyebrow">Una historia más allá de las dimensiones</div>
-    <h1>FACTOR<br>ECLIPSE</h1>
-    <p class="subtitle">Cinco amigos. Un mundo al borde de la extinción. Siete torres selladas. Y una amenaza que ya ha devorado universos.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#historia">Descubrir la historia</a>
-      <a class="btn" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Leer en Webtoon ↗</a>
+<div id="main-view">
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">Una historia más allá de las dimensiones</div>
+      <h1>FACTOR<br />ECLIPSE</h1>
+      <p class="subtitle">Cinco amigos. Un mundo al borde de la extinción. Siete torres selladas. Y una amenaza que ya ha devorado universos.</p>
+      <div class="buttons">
+        <a class="btn primary" onclick="abrirBiblioteca()">📚 Leer ahora</a>
+        <a class="btn" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Leer en Webtoon ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><strong>48</strong><span>Capítulos publicados</span></div>
+      <div class="stat"><strong>2</strong><span>Temporadas</span></div>
+      <div class="stat"><strong>2</strong><span>OVAs</span></div>
+      <div class="stat"><strong>7</strong><span>Torres Selladas</span></div>
     </div>
   </div>
-</header>
 
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><strong>48</strong><span>Capítulos publicados</span></div>
-    <div class="stat"><strong>2</strong><span>Temporadas finalizadas</span></div>
-    <div class="stat"><strong>2</strong><span>OVAs</span></div>
-    <div class="stat"><strong>7</strong><span>Torres Selladas</span></div>
-  </div>
+  <main class="wrap">
+    <section id="wiki">
+      <h2 class="section-title">📖 Factor Eclipse Wiki</h2>
+      <p class="section-intro">Enciclopedia del universo de <strong>Factor Eclipse</strong>, novela de fantasía, acción e isekai escrito e ilustrado por Liaz.</p>
+      <div class="grid">
+        <article class="card"><h3>📋 Ficha técnica</h3><p><b>Título original:</b> Factor Eclipse (팩터 이클립스)<br /><b>Autor / Ilustrador:</b> Liaz<br /><b>Géneros:</b> Isekai · Fantasía · Acción · Aventura · Shōnen<br /><b>Demografía:</b> Shōnen / Seinen<br /><b>Estado:</b> En emisión (Temporada 2 finalizada)<br /><b>Publicación:</b> Webtoon, formato digital vertical<br /><b>Ambientación:</b> Reino de Astraval · Continente de Elarion</p></article>
+        <article class="card"><h3>🌌 Temas principales</h3><p>Invocación interdimensional · Marea del Vacío · Siete Torres Selladas · Amistad · Bendiciones · Multiverso · Posibilidad vs. destino · Pérdida de humanidad</p></article>
+      </div>
+    </section>
+
+    <section id="historia">
+      <h2 class="section-title">📜 Sinopsis</h2>
+      <div class="quote">"Cinco amigos que pasaban la noche hablando sobre qué harían si terminaran en un isekai... terminaron descubriendo que la pregunta no era hipotética."</div>
+      <p>Liaz, Jota, Mun, Dase y Ragda son cinco amigos unidos por los videojuegos que, sin previo aviso, son arrancados de su mundo y transportados al reino de Astraval. Allí, el General Gareth Valemont les revela una verdad devastadora: el continente de Elarion está siendo consumido por una calamidad conocida como la <b>Marea del Vacío</b>, una fuerza que ya ha devorado tres reinos completos y ante la cual los nativos no pueden luchar.</p>
+      <p>Los invocados no son héroes elegidos por los dioses ni leyendas profetizadas. Son personas con una posibilidad que los habitantes de Elarion no poseen. Su misión es explorar el mundo, crecer en poder, descubrir el origen de la Marea, localizar las Siete Torres Selladas y restaurar el Corazón del Mundo.</p>
+      <p>Antes de partir, cada uno debe pasar por la Ceremonia de Revelación ante la Santa Seraphina, donde el Altar de Revelación les otorgará una Bendición única. Lo que nadie sabe es que, entre las sombras, una versión alternativa de Liaz llamada <b>Zail</b> observa desde la Marea del Vacío… y ya ha destruido siete mundos antes que este.</p>
+    </section>
+
+    <section id="universo">
+      <h2 class="section-title">🌍 Universo</h2>
+      <div class="grid">
+        <article class="card"><h3>🗺️ Elarion</h3><p>Continente principal: un mundo de magia, reinos y criaturas que enfrenta su mayor amenaza en milenios. Contiene reinos, ciudades libres, imperios, territorios salvajes, mazmorras y ruinas antiguas.</p></article>
+        <article class="card"><h3>👑 Reino de Astraval</h3><p>Último gran bastión contra la Marea del Vacío. Fue el reino que orquestó la invocación. Está gobernado por el decimocuarto rey, Althur Von Astraval.<br><b>Instituciones:</b> Gremio de Aventureros (Alice Evergarden), Cuerpo Militar (Gareth Valemont), Torre Arcana (Heyker) y Santuario de la Luz (Seraphina).</p></article>
+        <article class="card"><h3>🌑 Marea del Vacío</h3><p>Calamidad aparecida hace 27 años. Consume tierra, elimina vida, desestabiliza la magia y deja ruinas. Su origen está vinculado a las Siete Torres Selladas y al Corazón del Mundo.</p></article>
+        <article class="card"><h3>🏰 Siete Torres Selladas</h3><p>Estructuras antiguas esparcidas por Elarion y creadas para proteger el continente. Restaurarlas es clave para detener la Marea del Vacío.</p></article>
+        <article class="card"><h3>🏛️ Confederación de Drakor</h3><p>Reino que invocó al héroe Zenryu. Es conocido por su entrenamiento militar extremo y opresivo; sus soldados temen profundamente a la Marea del Vacío.</p></article>
+        <article class="card"><h3>🌳 Imperio de Veridian</h3><p>Reino que invocó al héroe Buda. Está conectado con Astraval por una ruta comercial directa.</p></article>
+      </div>
+    </section>
+
+    <section id="poder">
+      <h2 class="section-title">⚔️ Sistema de poder</h2>
+      <h3>🌟 Bendiciones del Destino</h3>
+      <p>Habilidades otorgadas por los dioses a los invocados a través del Altar de Revelación. No se eligen por mérito, sino por "posibilidad", y evolucionan con el esfuerzo de su portador.</p>
+      <div class="grid" style="margin-top:16px">
+        <article class="card"><h3>📚 Categorías</h3><p><b>Combate:</b> enfrentamiento directo.<br><b>Apoyo:</b> utilidad táctica, curación y rastreo.<br><b>Especial:</b> capacidades únicas fuera de la clasificación estándar.<br><b>Producción / Creación:</b> habilidades utilitarias.<br><b>Anomalía:</b> categoría reservada para entidades fuera del sistema, como Zail.</p></article>
+        <article class="card"><h3>🔮 Afinidades elementales</h3><p>⚡ Rayo: Liaz, Heyker<br>🌪️ Viento: Mun, Heyker, Buda<br>💧 Agua: Dase<br>🪨 Tierra: Ragda<br>🔥 Fuego: Zenryu, Heyker, Alice<br>✨ Luz Sagrada: Seraphina<br>🟣 Vacío / Rayo Oscuro: Zail<br>🟤 Múltiple: Heyker</p><p class="muted">Los casos con tres afinidades son extremadamente raros. Heyker es el único conocido en Astraval con triple afinidad.</p></article>
+      </div>
+    </section>
+
+    <section id="personajes">
+      <h2 class="section-title">👥 Personajes</h2>
+      <p class="section-intro">Grupo principal: Factor Eclipse. Rango actual: <span class="pill">C-</span> Objetivo: restaurar las Siete Torres y detener la Marea del Vacío.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Personaje</th><th>Edad</th><th>Rareza</th><th>Categoría</th><th>Bendición</th><th>Afinidad</th><th>Arma</th></tr></thead>
+          <tbody>
+            <tr><td>Liaz</td><td>20</td><td><span class="pill">Épica</span></td><td>Especial</td><td>Predicción de Segundos Futuros</td><td>Rayo</td><td>Nudilleras con dagas gemelas</td></tr>
+            <tr><td>Jota</td><td>20</td><td>Poco Común</td><td>Combate</td><td>Dominio Instintivo de un Arma</td><td>Ninguna</td><td>Espada larga</td></tr>
+            <tr><td>Mun</td><td>20</td><td>Rara</td><td>Especial</td><td>Almacenamiento de Energía</td><td>Viento</td><td>Lanza ligera</td></tr>
+            <tr><td>Dase</td><td>20</td><td>Poco Común</td><td>Apoyo</td><td>Aprendizaje Acelerado</td><td>Agua</td><td>Bastón mágico</td></tr>
+            <tr><td>Ragda</td><td>20</td><td>Rara</td><td>Combate</td><td>Percepción de Puntos Débiles</td><td>Tierra</td><td>Martillo de guerra</td></tr>
+            <tr><td>Zenryu</td><td>16</td><td>Rara</td><td>Combate</td><td>Fuerza Explosiva</td><td>Fuego</td><td>Katana</td></tr>
+            <tr><td>Buda</td><td>18</td><td>Rara</td><td>Apoyo</td><td>Marcador del Cazador</td><td>Viento</td><td>Arco compuesto + guitarra</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:28px">🟣 Personajes importantes</h3>
+      <div class="grid">
+        <article class="card"><h3>Alice Evergarden — Maestra del Gremio</h3><p>Edad: 23 años · Afinidad: Fuego · Arma: Estoque mágico.<br>Hija del antiguo líder del gremio. Heredó el cargo tras la muerte de su padre. Tiene un interés romántico mutuo aún no declarado con Liaz.</p></article>
+        <article class="card"><h3>Heyker — Archimago</h3><p>Edad: 23 años · Altura: 1.85 m · Afinidades: Fuego, Viento y Rayo.<br>El Archimago más joven de la historia de Astraval. Huérfano de guerra, ingresó a la Academia Arcana a los 8 años y fue nombrado Archimago a los 17.</p></article>
+        <article class="card"><h3>Seraphina — Santa</h3><p>Cargo: Santa del Reino de Astraval · Afinidad: Luz Sagrada.<br>Domina la curación avanzada, la purificación y las barreras defensivas de alto nivel. Dirige el Santuario de la Luz.</p></article>
+        <article class="card"><h3>Gareth Valemont — General</h3><p>Cargo: Gran General de Astraval.<br>Supervisó el entrenamiento inicial de Factor Eclipse y fue responsable del ascenso de Heyker a Archimago.</p></article>
+      </div>
+      <h3 style="margin-top:28px">🟪 Antagonistas y entidades</h3>
+      <div class="grid">
+        <article class="card"><h3>🟣 Zail — La Sombra de Liaz</h3><p>Naturaleza: Entidad interdimensional · Anomalía. Rareza: Incalculable.<br>Versión alternativa de Liaz procedente de otro universo. Perdió todo en su mundo original y aprendió a viajar entre dimensiones. Elarion es el octavo universo que visita.</p></article>
+        <article class="card"><h3>🧛 Laiz Huppija — El Híbrido</h3><p>Naturaleza: Vampiro / no-muerto híbrido · Anomalía dimensional.<br>Miembro menor del Clan Huppija. Tras ser maldecido por el nigromante ancestral "The Master", su sangre vampírica y la muerte impuesta coexisten en él.</p></article>
+      </div>
+    </section>
+
+    <section id="capitulos">
+      <h2 class="section-title">📚 Capítulos y temporadas</h2>
+      <p class="section-intro">48 capítulos publicados y 2 OVAs. Accede a la biblioteca de lectura para explorar los arcos y abrir el lector integrado.</p>
+      <p class="muted">Usa el botón <b>"📚 Leer ahora"</b> en la parte superior o el enlace <b>"📚 Biblioteca"</b> del menú para abrir el lector.</p>
+    </section>
+  </main>
+  <footer><div class="footer-title">FACTOR ECLIPSE</div><p>Wiki creada por Liaz · Universo original de Factor Eclipse</p></footer>
 </div>
 
-<main class="wrap">
-  <section id="wiki">
-    <h2 class="section-title">📖 Factor Eclipse Wiki</h2>
-    <p class="section-intro">Enciclopedia del universo de <strong>Factor Eclipse</strong>, manhwa coreano de fantasía, acción e isekai escrito e ilustrado por Liaz.</p>
-    <div class="grid">
-      <article class="card">
-        <h3>📋 Ficha técnica</h3>
-        <p><b>Título original:</b> Factor Eclipse (팩터 이클립스)<br>
-        <b>Autor / Ilustrador:</b> Liaz<br>
-        <b>Géneros:</b> Isekai · Fantasía · Acción · Aventura · Shōnen<br>
-        <b>Demografía:</b> Shōnen / Seinen<br>
-        <b>Estado:</b> En emisión (Temporada 2 finalizada)<br>
-        <b>Publicación:</b> Webtoon, formato digital vertical<br>
-        <b>Ambientación:</b> Reino de Astraval · Continente de Elarion</p>
-      </article>
-      <article class="card">
-        <h3>🌌 Temas principales</h3>
-        <div class="taglist">
-          <span class="tag">Invocación interdimensional</span><span class="tag">Marea del Vacío</span>
-          <span class="tag">Siete Torres Selladas</span><span class="tag">Amistad</span>
-          <span class="tag">Bendiciones</span><span class="tag">Multiverso</span>
-          <span class="tag">Posibilidad vs. destino</span><span class="tag">Pérdida de humanidad</span>
-        </div>
-        <p class="muted">Temporada 1: capítulos 1–24 + OVA 1. Temporada 2: capítulos 25–48 + OVA 2.</p>
-      </article>
-    </div>
-  </section>
+<div id="biblioteca-view">
+  <div class="biblioteca-header">
+    <span class="biblioteca-title">📚 BIBLIOTECA · FACTOR ECLIPSE</span>
+    <button class="biblioteca-close" onclick="cerrarBiblioteca()">✕ Cerrar</button>
+  </div>
+  <div class="biblioteca-content" id="biblioteca-contenido"></div>
+</div>
 
-  <section id="historia">
-    <h2 class="section-title">📜 Sinopsis</h2>
-    <div class="quote">“Cinco amigos que pasaban la noche hablando sobre qué harían si terminaran en un isekai... terminaron descubriendo que la pregunta no era hipotética.”</div>
-    <p>Liaz, Jota, Mun, Dase y Ragda son cinco amigos unidos por los videojuegos que, sin previo aviso, son arrancados de su mundo y transportados al reino de Astraval. Allí, el General Gareth Valemont les revela una verdad devastadora: el continente de Elarion está siendo consumido por una calamidad conocida como la <b>Marea del Vacío</b>, una fuerza que ya ha devorado tres reinos completos y ante la cual los nativos no pueden luchar.</p>
-    <p>Los invocados no son héroes elegidos por los dioses ni leyendas profetizadas. Son personas con una posibilidad que los habitantes de Elarion no poseen. Su misión es explorar el mundo, crecer en poder, descubrir el origen de la Marea, localizar las Siete Torres Selladas y restaurar el Corazón del Mundo.</p>
-    <p>Antes de partir, cada uno debe pasar por la Ceremonia de Revelación ante la Santa Seraphina, donde el Altar de Revelación les otorgará una Bendición única. Lo que nadie sabe es que, entre las sombras, una versión alternativa de Liaz llamada <b>Zail</b> observa desde la Marea del Vacío… y ya ha destruido siete mundos antes que este.</p>
-  </section>
-
-  <section id="universo">
-    <h2 class="section-title">🌍 Universo</h2>
-    <div class="grid">
-      <article class="card"><h3>🗺️ Elarion</h3><p>Continente principal: un mundo de magia, reinos y criaturas que enfrenta su mayor amenaza en milenios. Contiene reinos, ciudades libres, imperios, territorios salvajes, mazmorras y ruinas antiguas.</p></article>
-      <article class="card"><h3>👑 Reino de Astraval</h3><p>Último gran bastión contra la Marea del Vacío. Fue el reino que orquestó la invocación. Está gobernado por el decimocuarto rey, Althur Von Astraval.</p><p><b>Instituciones:</b> Gremio de Aventureros (Alice Evergarden), Cuerpo Militar (Gareth Valemont), Torre Arcana (Heyker) y Santuario de la Luz (Seraphina).</p></article>
-      <article class="card"><h3>🌑 Marea del Vacío</h3><p>Calamidad aparecida hace 27 años. Consume tierra, elimina vida, desestabiliza la magia y deja ruinas. Su origen está vinculado a las Siete Torres Selladas y al Corazón del Mundo.</p></article>
-      <article class="card"><h3>🏰 Siete Torres Selladas</h3><p>Estructuras antiguas esparcidas por Elarion y creadas para proteger el continente. Restaurarlas es clave para detener la Marea del Vacío.</p></article>
-      <article class="card"><h3>🏛️ Confederación de Drakor</h3><p>Reino que invocó al héroe Zenryu. Es conocido por su entrenamiento militar extremo y opresivo; sus soldados temen profundamente a la Marea del Vacío.</p></article>
-      <article class="card"><h3>🌳 Imperio de Veridian</h3><p>Reino que invocó al héroe Buda. Está conectado con Astraval por una ruta comercial directa.</p></article>
-      <article class="card"><h3>🧛 Territorios de los Clanes Vampíricos</h3><p>Región gobernada por clanes vampíricos. Es el hogar del Clan Huppija, al que pertenecen Laiz, Nexis y Kevin. Los clanes fueron derrotados por una alianza rival.</p></article>
+<div id="lector-view">
+  <div class="lector-header">
+    <button class="lector-btn" onclick="volverABiblioteca()">📑 Biblioteca</button>
+    <span class="lector-title" id="lector-title-display">Capítulo 1</span>
+    <div class="lector-controls">
+      <button class="lector-btn" id="btn-prev" onclick="capituloAnterior()">◀️ Anterior</button>
+      <button class="lector-btn" id="btn-next" onclick="capituloSiguiente()">Siguiente ▶️</button>
     </div>
-  </section>
-
-  <section id="poder">
-    <h2 class="section-title">⚔️ Sistema de poder</h2>
-    <h3>🌟 Bendiciones del Destino</h3>
-    <p>Habilidades otorgadas por los dioses a los invocados a través del Altar de Revelación. No se eligen por mérito, sino por “posibilidad”, y evolucionan con el esfuerzo de su portador.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Rareza</th><th>Color</th><th>Descripción</th></tr></thead>
-      <tbody>
-        <tr><td>Común</td><td>Blanco</td><td>Habilidades básicas.</td></tr>
-        <tr><td>Poco Común</td><td style="color:#70d99b">Verde</td><td>Potencial versátil.</td></tr>
-        <tr><td>Rara</td><td style="color:#bd9cff">Violeta</td><td>Alto potencial específico.</td></tr>
-        <tr><td>Épica</td><td style="color:#f0c75e">Dorado</td><td>Extremadamente raras, de impacto histórico.</td></tr>
-        <tr><td>Legendaria</td><td style="color:#ff7188">Rojo</td><td>Míticas, pocas registradas.</td></tr>
-        <tr><td>Incalculable</td><td>???</td><td>Fuera de escala (solo Zail).</td></tr>
-      </tbody>
-    </table></div>
-    <div class="grid" style="margin-top:16px">
-      <article class="card"><h3>📚 Categorías</h3><p><b>Combate:</b> enfrentamiento directo.<br><b>Apoyo:</b> utilidad táctica, curación y rastreo.<br><b>Especial:</b> capacidades únicas fuera de la clasificación estándar.<br><b>Producción / Creación:</b> habilidades utilitarias.<br><b>Anomalía:</b> categoría reservada para entidades fuera del sistema, como Zail.</p></article>
-      <article class="card"><h3>🔮 Afinidades elementales</h3><p>⚡ Rayo: Liaz, Heyker<br>🌪️ Viento: Mun, Heyker, Buda<br>💧 Agua: Dase<br>🪨 Tierra: Ragda<br>🔥 Fuego: Zenryu, Heyker, Alice<br>✨ Luz Sagrada: Seraphina<br>🟣 Vacío / Rayo Oscuro: Zail<br>🟤 Múltiple: Heyker</p><p class="muted">Los casos con tres afinidades son extremadamente raros. Heyker es el único conocido en Astraval con triple afinidad.</p></article>
-    </div>
-  </section>
-
-  <section id="personajes">
-    <h2 class="section-title">👥 Personajes</h2>
-    <p class="section-intro">Grupo principal: Factor Eclipse. Rango actual: <span class="pill">C-</span> Objetivo: restaurar las Siete Torres y detener la Marea del Vacío.</p>
-    <input class="search" id="characterSearch" type="search" placeholder="Buscar personaje, habilidad, afinidad o arma...">
-    <div class="table-wrap"><table id="characterTable">
-      <thead><tr><th>Personaje</th><th>Edad</th><th>Rareza</th><th>Categoría</th><th>Bendición</th><th>Afinidad</th><th>Arma</th></tr></thead>
-      <tbody>
-        <tr><td>Liaz</td><td>20</td><td><span class="pill">Épica</span></td><td>Especial</td><td>Predicción de Segundos Futuros</td><td>Rayo</td><td>Nudilleras con dagas gemelas</td></tr>
-        <tr><td>Jota</td><td>20</td><td>Poco Común</td><td>Combate</td><td>Dominio Instintivo de un Arma</td><td>Ninguna</td><td>Espada larga</td></tr>
-        <tr><td>Mun</td><td>20</td><td>Rara</td><td>Especial</td><td>Almacenamiento de Energía</td><td>Viento</td><td>Lanza ligera</td></tr>
-        <tr><td>Dase</td><td>20</td><td>Poco Común</td><td>Apoyo</td><td>Aprendizaje Acelerado</td><td>Agua</td><td>Bastón mágico</td></tr>
-        <tr><td>Ragda</td><td>20</td><td>Rara</td><td>Combate</td><td>Percepción de Puntos Débiles</td><td>Tierra</td><td>Martillo de guerra</td></tr>
-        <tr><td>Zenryu</td><td>16</td><td>Rara</td><td>Combate</td><td>Fuerza Explosiva</td><td>Fuego</td><td>Katana</td></tr>
-        <tr><td>Buda</td><td>18</td><td>Rara</td><td>Apoyo</td><td>Marcador del Cazador</td><td>Viento</td><td>Arco compuesto + guitarra</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted">Para detalles completos de apariencia, personalidad y técnicas, consulta las fichas extendidas en la base de datos de personajes.</p>
-
-    <h3 style="margin-top:28px">🟣 Personajes importantes</h3>
-    <div class="grid">
-      <article class="card"><h3>Alice Evergarden — Maestra del Gremio</h3><p><b>Edad:</b> 23 años · <b>Afinidad:</b> Fuego · <b>Arma:</b> Estoque mágico.</p><p>Hija del antiguo líder del gremio. Heredó el cargo tras la muerte de su padre durante una operación contra una grieta de alto nivel. Tiene un interés romántico mutuo aún no declarado con Liaz. Zail la confundió con alguien importante de su mundo original: su “Alice”, hija del Rey Demonio.</p></article>
-      <article class="card"><h3>Heyker — Archimago</h3><p><b>Edad:</b> 23 años (aparenta menos) · <b>Altura:</b> 1.85 m · <b>Afinidades:</b> Fuego, Viento y Rayo.</p><p>El Archimago más joven de la historia de Astraval. Revolucionó teorías mágicas y es uno de los magos más poderosos de Elarion. Huérfano de guerra, ingresó a la Academia Arcana a los 8 años y fue nombrado Archimago a los 17 gracias al apoyo de Gareth.</p></article>
-      <article class="card"><h3>Seraphina — Santa</h3><p><b>Cargo:</b> Santa del Reino de Astraval · <b>Afinidad:</b> Luz Sagrada.</p><p>Domina la curación avanzada, la purificación y las barreras defensivas de alto nivel. Dirige el Santuario de la Luz.</p></article>
-      <article class="card"><h3>Gareth Valemont — General</h3><p><b>Cargo:</b> Gran General de Astraval.</p><p>Supervisó el entrenamiento inicial de Factor Eclipse y fue responsable del ascenso de Heyker a Archimago.</p></article>
-    </div>
-    <h3 style="margin-top:28px">🟪 Antagonistas y entidades</h3>
-    <div class="grid">
-      <article class="card"><h3>🟣 Zail — La Sombra de Liaz</h3><p><b>Naturaleza:</b> Entidad interdimensional · Anomalía.<br><b>Rareza:</b> Incalculable.<br><b>Afinidad:</b> Rayo Oscuro / Vacío.</p><p>Versión alternativa de Liaz procedente de otro universo. Perdió todo en su mundo original, incluida su “Alice”, hija del Rey Demonio; destruyó su universo y aprendió a viajar entre dimensiones. Elarion es el octavo universo que visita.</p><p><b>Habilidades:</b> aparecer en sueños, percibir observadores externos (rompe la cuarta pared) y corromper la magia dorada de Liaz. Su poder es aproximadamente diez veces superior al de Heyker, aunque solo pudo filtrar una fracción a través de la grieta dimensional.</p></article>
-      <article class="card"><h3>🧛 Laiz Huppija — El Híbrido</h3><p><b>Naturaleza:</b> Vampiro / no-muerto híbrido · Anomalía dimensional.<br><b>Afinidad:</b> Magia druídica + energía de no-muerto.</p><p>Miembro menor del Clan Huppija. Tras ser maldecido por el nigromante ancestral “The Master”, su sangre vampírica y la muerte impuesta coexisten en él. Sobrevivió enfrentándose durante tiempo indefinido a un dragón legendario en una cámara, perdiendo gradualmente sus emociones. Emergió por una grieta dimensional en el frente de batalla.</p><p><b>Compañero:</b> Pablo, un oso invocado mediante su magia druídica.</p></article>
-    </div>
-  </section>
-
-  <section id="capitulos">
-    <h2 class="section-title">📚 Capítulos y temporadas</h2>
-    <p class="section-intro">48 capítulos publicados y 2 OVAs. La siguiente cronología resume los arcos y acontecimientos principales.</p>
-    <h3>📖 Temporada 1 — Capítulos 1–24 + OVA 1</h3>
-    <div class="timeline">
-      <div class="episode"><h3>Arco 1 — Invocación (Caps. 1–3)</h3><p><b>Cap. 1 — Invocados?:</b> Los cinco amigos llegan a Astraval y Gareth les revela la verdad sobre la Marea del Vacío.<br><b>Cap. 2 — Selección:</b> Ceremonia de Revelación; cada miembro recibe su bendición.<br><b>Cap. 3 — Conexión:</b> Los cinco procesan lo ocurrido y deciden sus planes iniciales.</p></div>
-      <div class="episode"><h3>Arco 2 — Entrenamiento (Caps. 4–10)</h3><p>Presentación de Heyker y evaluación de afinidades elementales (4–5); recorrido por Astraval con Leon Hart y elección de armas (6–7); entrenamiento con instructores y evaluación de coordinación grupal (8–10).</p></div>
-      <div class="episode"><h3>Arco 3 — Magia y Técnicas (Caps. 11–12)</h3><p><b>Cap. 11 — Magia:</b> Heyker enseña las primeras técnicas: Demonio de Batalla del Rayo (Liaz), Paso del Vendaval (Mun), Biblioteca Fluida (Dase), Fortaleza de Piedra (Ragda) y refuerzo de maná (Jota).<br><b>Cap. 12 — Despedida:</b> El Rey Althur habla sobre las Siete Torres y Leon se despide como guía.</p></div>
-      <div class="episode"><h3>Arco 4 — Primeros Pasos (Caps. 13–17)</h3><p><b>Cap. 13 — Gremio:</b> Registro como aventureros de Rango D- y encuentro con Alice Evergarden.<br><b>Caps. 15–17 — Sobreesfuerzo:</b> Primera misión contra goblins y aparición de un Hobgoblin. Liaz agota su maná al salvar a Jota. En la enfermería, Alice explica los límites de las habilidades y revela su trasfondo; Heyker realiza una visita médica humorística. El grupo aprende a coordinarse sin depender solo de Liaz.</p></div>
-      <div class="episode"><h3>Arco 5 — Sueños y Entidades (Caps. 18–24)</h3><p>Liaz sueña con una ciudad destruida y una figura idéntica a él. Zail revela que es una versión alternativa que perdió todo y destruye mundos. Heyker y Alice entran en el sueño de Liaz mediante una poción. Zail pide que le entreguen a la Alice de este mundo; los tres se niegan. En el Cap. 24, el grupo acepta una misión de escolta de caravana.</p></div>
-    </div>
-    <article class="card"><h3>📽️ OVA 1 — Heyker: Origen del Archimago</h3><p>Cuenta la historia de Heyker: de huérfano de guerra a los 7 años, su ingreso a la Academia Arcana, la revelación de su triple afinidad a los 13 años —que destruye tres pisos de la academia— y su nombramiento como Archimago a los 17 gracias al apoyo de Gareth.</p></article>
-
-    <h3 style="margin-top:34px">📖 Temporada 2 — Capítulos 25–48 + OVA 2</h3>
-    <div class="timeline">
-      <div class="episode"><h3>Arco 6 — Nuevos Miembros (Caps. 25–34)</h3><p>En los capítulos 30–31 llega Zenryu, de 16 años y procedente de Drakor. Su dinámica con Mun es caótica. Zail revela que su poder es diez veces superior al de Heyker, pero solo pudo filtrar una fracción por la grieta. En los capítulos 32–34, el grupo recibe una misión de Rango C- contra Lobos Carmesí. Zenryu cuenta que escapó del entrenamiento opresivo de Drakor.</p></div>
-      <div class="episode"><h3>Arco 7 — Grietas Evolucionando (Caps. 35–39)</h3><p>El grupo descubre una grieta del Vacío oculta. Zail ordena telepáticamente a Liaz: “Rómpela”. Ragda destruye el núcleo. Heyker alerta a los reinos y decide investigar antes de consultar a Zail. Mun y Zenryu bromean sobre Liaz y Alice; para distraer al grupo, Liaz elige una misión de gólems en las montañas del norte.</p></div>
-      <div class="episode"><h3>Arco 8 — La Amenaza del Gólem (Caps. 40–44)</h3><p>Aparece un Gólem de Hierro anormal de Rango B+ que abre una grieta y hace emerger tres copias menores. Factor Eclipse coordina la destrucción de los núcleos. Tras acampar, llega Buda, quien se había perdido durante tres días. Heyker plantea que Liaz podría funcionar inconscientemente como un radar de grietas.</p></div>
-      <div class="episode"><h3>Arco 9 — El Frente y el Híbrido (Caps. 45–48)</h3><p>Heyker y Liaz viajan a la frontera para probar la teoría del radar. Conocen al Comandante Seiya y observan tres grietas críticas. En el Cap. 48, una grieta colapsa y emerge Laiz Huppija, un híbrido vampiro/no-muerto. La grieta dispara energía púrpura hacia Laiz y este pierde el control. Zail advierte que no deben matarlo, sino retenerlo. La grieta colapsa por la sobrecarga de poder entre realidades.</p></div>
-    </div>
-    <article class="card"><h3>📽️ OVA 2 — Huppija: Origen de Laiz</h3><p>Cuenta la caída del Clan Huppija, la historia de los hermanos Nexis, Kevin y Laiz, el encuentro de Laiz con The Master y la maldición que hace coexistir su sangre vampírica con la muerte. Tras sobrevivir durante tiempo indefinido frente a un dragón legendario y perder gradualmente sus emociones, Laiz emerge por una grieta en el frente de batalla de Elarion.</p></article>
-  </section>
-
-  <section id="relaciones">
-    <h2 class="section-title">🔗 Relaciones entre personajes</h2>
-    <div class="grid">
-      <article class="card"><h3>Vínculos centrales</h3><p><b>Liaz ↔ Alice:</b> interés romántico mutuo aún no declarado.<br><b>Liaz ↔ Zail:</b> espejo oscuro; mismo origen, destinos opuestos.<br><b>Liaz ↔ Laiz:</b> otra versión alternativa, con un destino completamente distinto.<br><b>Dase ↔ Heyker:</b> relación mentor-aprendiz; Heyker ve potencial en Dase.<br><b>Laiz ↔ Nexis / Kevin:</b> hermanos separados tras la maldición.</p></article>
-      <article class="card"><h3>Dinámica de Factor Eclipse</h3><p><b>Liaz:</b> líder.<br><b>Jota:</b> sublíder.<br><b>Mun:</b> alivio cómico.<br><b>Dase:</b> estratega.<br><b>Ragda:</b> tanque.<br><b>Zenryu:</b> punta de lanza.<br><b>Buda:</b> arquero.</p><p>Factor Eclipse es un grupo cohesionado desde su mundo original: amigos de videojuegos antes que héroes.</p></article>
-    </div>
-  </section>
-
-  <section id="temas">
-    <h2 class="section-title">🧩 Temas recurrentes</h2>
-    <div class="grid">
-      <article class="card"><h3>Amistad como ancla</h3><p>Los protagonistas no son héroes elegidos por destino, sino amigos que decidieron luchar juntos.</p></article>
-      <article class="card"><h3>Posibilidad vs. destino</h3><p>Las bendiciones no definen el valor de una persona; solo otorgan posibilidades.</p></article>
-      <article class="card"><h3>El costo de la invocación</h3><p>El reino reconoce que arrancó a estas personas de su hogar. No son herramientas.</p></article>
-      <article class="card"><h3>Espejos oscuros</h3><p>Zail y Laiz representan caminos distintos de lo que Liaz podría llegar a ser si pierde todo.</p></article>
-      <article class="card"><h3>Evolución</h3><p>Las habilidades son semillas. El esfuerzo define su crecimiento.</p></article>
-      <article class="card"><h3>Narrativa y humanidad</h3><p>Zail percibe a los observadores externos y cuestiona la narrativa. La maldición de Laiz alteró su cuerpo y borró gradualmente sus emociones.</p></article>
-    </div>
-  </section>
-
-  <section id="extras">
-    <h2 class="section-title">🎨 Estilo visual y curiosidades</h2>
-    <div class="grid">
-      <article class="card"><h3>Estilo visual</h3><p>Manhwa coreano de fantasía premium: renderizado semirrealista, líneas limpias y afiladas, sombreado con degradados suaves e iluminación cinematográfica cálida. Paleta distintiva por personaje: dorado para Liaz, púrpura siniestro para Zail, esmeralda para Mun y carmesí para Zenryu. Los uniformes de Factor Eclipse tienen base negra y ribetes según la afinidad.</p></article>
-      <article class="card"><h3>📌 Trivia</h3><ul>
-        <li>Los cinco protagonistas originales tienen 20 años y eran amigos antes de la invocación.</li>
-        <li>Heyker y Alice tienen 23 años.</li><li>Heyker (1.85 m) es el personaje más alto; Ragda (1.83 m), el más alto del grupo estudiantil original.</li>
-        <li>Dase y Mun comparten altura: 1.78 m.</li><li>Zenryu tiene 16 años y es el miembro más joven.</li>
-        <li>Buda tiene 18 años y llegó tres días tarde porque se perdió.</li>
-        <li>Zail es la única entidad con rareza Incalculable y categoría Anomalía.</li>
-        <li>Jota es el único miembro principal sin afinidad mágica.</li>
-        <li>Alice es la única mujer del cast principal.</li>
-        <li>Ragda tiene el récord de menor cantidad de palabras por capítulo.</li>
-        <li>Mun es el único con capa trasera dividida, diseñada para fluir con el viento.</li>
-        <li>Zail puede percibir a los lectores y romper la cuarta pared.</li>
-        <li>Heyker destruyó tres pisos de la Academia Arcana al descubrir su triple afinidad a los 13 años.</li>
-        <li>Buda habla con acento español de España como broma cuando conoce al grupo.</li>
-        <li>Mun + Zenryu son considerados una “amenaza nacional” por el resto del grupo.</li>
-      </ul></article>
-    </div>
-    <div class="quote">“La historia de los cinco héroes invocados acababa de comenzar.”<br>— Narrador, final del Capítulo 2</div>
-    <div class="quote">“No intentes matarlo, solo retenlo.”<br>— Zail, final del Capítulo 48 (Fin de Temporada 2)</div>
-    <h3>🏷️ Categorías</h3>
-    <div class="taglist">
-      <span class="tag">Manhwa</span><span class="tag">Isekai</span><span class="tag">Fantasía</span><span class="tag">Acción</span>
-      <span class="tag">Factor Eclipse</span><span class="tag">Elarion</span><span class="tag">Marea del Vacío</span>
-      <span class="tag">Sistema de Bendiciones</span><span class="tag">Liaz (autor)</span><span class="tag">Webtoon</span>
-      <span class="tag">Multiverso</span><span class="tag">Zail</span><span class="tag">Clan Huppija</span>
-    </div>
-  </section>
-
-  <section id="lectura">
-    <h2 class="section-title">🔗 Enlaces oficiales</h2>
-    <div class="grid">
-      <article class="card"><h3>📖 Leer Factor Eclipse</h3><p>Publicación digital en Webtoon Canvas.</p><a class="btn primary" href="https://www.webtoons.com/es/canvas/factor-eclipse/list?title_no=1151365" target="_blank" rel="noopener">Abrir Webtoon ↗</a></article>
-      <article class="card"><h3>📚 Novela de Factor Eclipse</h3><p>Carpeta de la novela alojada en Google Drive.</p><a class="btn" href="https://drive.google.com/drive/folders/1zovTlpUEe9cAWRmCphqZRW9B8EmrAyQd?usp=sharing" target="_blank" rel="noopener">Abrir novela ↗</a></article>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-title">FACTOR ECLIPSE</div>
-  <p>Wiki creada por Liaz · Universo original de Factor Eclipse</p>
-  <p>“La historia de los cinco héroes invocados acababa de comenzar.”</p>
-  <small>Este sitio es una página informativa del proyecto. Todos los personajes y elementos originales de Liaz.</small>
-</footer>
+  </div>
+  <div class="lector-content" id="lector-texto"></div>
+</div>
 
 <script>
-  const searchInput = document.getElementById("characterSearch");
-  const rows = document.querySelectorAll("#characterTable tbody tr");
-  searchInput.addEventListener("input", () => {
-    const term = searchInput.value.toLocaleLowerCase("es");
-    rows.forEach(row => {
-      row.style.display = row.innerText.toLocaleLowerCase("es").includes(term) ? "" : "none";
+  // Reemplaza el texto de cada capítulo por párrafos HTML. Para diálogos:
+  // <p><span class="dialogo">Nombre:</span> Texto del diálogo.</p>
+  const capitulos = [
+    { numero: 1, temporada: 1, titulo: "Invocados?", arco: "Arco 1 — Invocación", texto: "{ 
+  numero: 1, 
+  temporada: 1, 
+  titulo: "Invocados?", 
+  arco: "Arco 1 — Invocación", 
+  texto: `
+    <p>Todo inició un día común y corriente como cualquier otro, acostado en mi cuarto mientras hablaba con JD y Deivi sobre qué harían si fueran a un isekai.</p>
+    
+    <p><span class="dialogo">Liaz:</span> ¿Si fueran mandados a un isekai, qué poder querían y qué sería lo primero que harían?</p>
+    
+    <p><span class="dialogo">Deivi:</span> Estaría bueno alguna habilidad de teletransporte. Mientras vaya volviéndome más fuerte, tenga nuevas formas de teletransportar.</p>
+    
+    <p><span class="dialogo">JD:</span> Yo con matar todo de un golpe me conformo, tipo Saitama.</p>
+    
+    <p><span class="dialogo">Liaz:</span> Sí, suena bueno, pero ¿solo piensas en pelea? ¿Qué tal la historia y todo el trasfondo?</p>
+    
+    <p><span class="dialogo">JD:</span> Como no veo mucho isekai no pensé en eso, pero sí estaría bien saber un poco.</p>
+    
+    <p><span class="dialogo">Deivi:</span> Ojalá pudiera estar en uno así dejo la tal chamba.</p>
+    
+    <p>De repente, algo comenzó a brillar debajo de mí y sentía un calor provenir de él. Una luz comenzó a iluminar todo el cuarto y cerré los ojos. Cuando abrí los ojos, estaba en una sala espaciosa con muchas personas alrededor. Al frente, un hombre mayor sentado en un trono.</p>
+    
+    <p>Un hombre alto con armadura oscura da un paso al frente. Las capas de los nobles y los magos quedan atrás mientras el silencio invade la sala de invocación. Su voz es firme, grave y acostumbrada a dar órdenes en campos de batalla.</p>
+    
+    <p><span class="dialogo">General Gareth:</span> "Héroes invocados, escuchen atentamente. Mi nombre es Gareth Valemont, Gran General del Reino de Astraval y comandante supremo de sus ejércitos. Antes de cualquier otra cosa, responderé la pregunta que todos tienen en mente. Sí. Han sido arrancados de su mundo y traídos a este. Y no, no sabemos cómo devolverlos a casa.</p>
+    
+    <p>Si alguno esperaba una disculpa, no la recibirán de mí. Porque la situación de este reino no nos permite el lujo de lamentarnos.</p>
+    
+    <p>Hace veintisiete años apareció una calamidad conocida como la Marea del Vacío. Al principio fue un problema lejano. Un bosque perdido. Una aldea aislada. Hoy ha consumido tres reinos completos. Donde el Vacío avanza, la tierra muere, los animales desaparecen, la magia se vuelve inestable y quienes sobreviven terminan huyendo hasta que no queda ningún lugar al que escapar.</p>
+    
+    <p>Nuestros sabios, magos y sacerdotes dedicaron décadas a buscar una solución. Fracasaron. Nuestros ejércitos lucharon contra ello. También fracasaron.</p>
+    
+    <p>Finalmente descubrimos una verdad que cambió todo. Los habitantes de este mundo no poseen la capacidad necesaria para enfrentar la raíz del problema. Pero los individuos nacidos más allá de nuestro mundo sí. Por eso fueron convocados. No porque sean elegidos por los dioses. No porque sean héroes legendarios. Sino porque poseen una posibilidad que nosotros no tenemos. Una posibilidad de sobrevivir.</p>
+    
+    <p>Dentro de unos momentos descubrirán las habilidades que les han sido otorgadas. Algunos recibirán talentos para el combate, otros dominarán la magia, algunos tendrán capacidades de apoyo, otros desarrollarán dones especiales y algunos obtendrán habilidades de producción y creación.</p>
+    
+    <p>Escúchenme bien. Ninguna de ellas es inútil. Un hombre capaz de producir alimentos puede salvar una ciudad. Un herrero puede equipar un ejército. Un explorador puede evitar una masacre. Y un guerrero puede ganar una batalla. Este reino necesita a todos. No hemos arriesgado recursos imposibles para invocar únicamente soldados. Hemos invocado personas capaces de cambiar el destino del continente.</p>
+    
+    <p>Su misión será simple de explicar, pero difícil de cumplir. Explorarán Elarion, crecerán en fuerza, descubrirán el origen de la Marea del Vacío, localizarán las Siete Torres Selladas y restaurarán el Corazón del Mundo.</p>
+    
+    <p>Si fracasan, Astraval caerá. Los reinos vecinos caerán. Y eventualmente no quedará nada que salvar.</p>
+    
+    <p>Su Majestad, el Rey Althur, ha ordenado que reciban protección, educación y recursos iniciales. Sin embargo, nadie será obligado a luchar. El reino no encadenará a quienes ha convocado.</p>
+    
+    <p>Pero entiendan algo. Desde el instante en que llegaron aquí, su destino quedó ligado al nuestro. Si este mundo perece, ustedes perecerán junto a él.</p>
+    
+    <p>Así que les haré una pregunta que ningún rey, noble o sacerdote puede responder por ustedes. ¿Permanecerán como espectadores o lucharán por el futuro de este mundo?</p>
+    
+    <p>Sea cual sea su decisión, la historia de Elarion recordará este día. El día en que llegaron los Invocados."</p>
+    
+    <p>El general golpea el suelo con el extremo de su espada ceremonial.</p>
+    
+    <p><span class="dialogo">General Gareth:</span> "Bienvenidos al Reino de Astraval. Y bienvenidos a la guerra."</p>
+    
+    <p><span class="narrador">Liaz: (¿y este loco?)...</span></p>
+    
+    <p><span class="dialogo">Jota:</span> Si las opciones son pelear o quedarse a pudrirse, ya todo está decidido.</p>
+    
+    <p><span class="dialogo">Ragda:</span> Sí, creo que es más que obvio que pelearemos.</p>
+    
+    <p><span class="dialogo">Deivi:</span> Uff, poder potente que me haga invencible y luego lucirme, estoy dentro.</p>
+    
+    <p>Tras finalizar el discurso del General Gareth, los nobles presentes inclinan la cabeza de inmediato. Un hombre de cabello rubio dorado y porte imponente avanza acompañado por varios caballeros reales. Una corona de plata descansa sobre su cabeza.</p>
+    
+    <p><span class="dialogo">Rey Althur:</span> "Invocados de otro mundo. Soy Althur Von Astraval, decimocuarto rey de este reino. Antes de cualquier otra cosa, deseo darles la bienvenida.</p>
+    
+    <p>Sé que muchos de ustedes sienten miedo, confusión o incluso enojo. Ser arrancados de su hogar es algo que ninguna persona debería experimentar. Por ello, como rey de Astraval, les ofrezco mis disculpas.</p>
+    
+    <p>Sin embargo, también les hablo con sinceridad. La supervivencia de nuestro pueblo exigió decisiones desesperadas. No hubo otro camino que pudiéramos tomar.</p>
+    
+    <p>Aun así, no los considero herramientas, ni armas destinadas a librar nuestras batallas. Son nuestros invitados. Y mientras permanezcan en Astraval, recibirán protección, alimento, alojamiento y educación sobre este mundo.</p>
+    
+    <p>No les exigiré lealtad inmediata. No les pediré que arriesguen sus vidas en este instante. Lo único que solicito es que observen este mundo con sus propios ojos antes de decidir cuál será su camino.</p>
+    
+    <p>Algunos de ustedes se convertirán en aventureros. Otros en eruditos. Algunos protegerán a los inocentes. Y otros encontrarán un propósito completamente distinto.</p>
+    
+    <p>Sea cual sea su elección, deseo que tengan la oportunidad de tomarla por ustedes mismos.</p>
+    
+    <p>Ahora, ha llegado el momento de recibir las bendiciones que este mundo les otorgará. Que los dioses guíen sus destinos."</p>
+    
+    <p>El rey retrocede unos pasos y se coloca junto a su trono. En ese momento, una suave luz plateada comienza a llenar el salón.</p>
+    
+    <p>Desde el extremo opuesto de la sala aparece una joven vestida con túnicas blancas y detalles azul celeste. Su presencia hace que el aire parezca más ligero. Incluso los caballeros más veteranos bajan la mirada con respeto.</p>
+    
+    <p>La mujer realiza una breve reverencia hacia el rey antes de dirigirse a los invocados.</p>
+    
+    <p><span class="dialogo">Santa Seraphina:</span> "Saludos, héroes. Mi nombre es Seraphina. Soy la Santa del Santuario de la Luz y la encargada de interpretar las bendiciones concedidas por los dioses.</p>
+    
+    <p>Dentro de unos instantes, la Bendición del Destino revelará el talento que cada uno de ustedes posee.</p>
+    
+    <p>No teman si su habilidad parece modesta. No se decepcionen si otro recibe una rareza superior a la suya. Los dioses no otorgan poder según el valor de una persona. Otorgan posibilidades.</p>
+    
+    <p>A lo largo de la historia, héroes con dones comunes han cambiado el mundo. Y también han existido portadores de bendiciones legendarias que jamás dejaron huella alguna.</p>
+    
+    <p>Por ello, no comparen sus destinos con los de quienes los rodean. Concéntrense únicamente en desarrollar el camino que les ha sido otorgado.</p>
+    
+    <p>Cuando sus nombres sean llamados, acérquense al Altar de Revelación. La luz mostrará su rareza. Después revelará la categoría de su bendición. Y finalmente anunciará el nombre de su habilidad.</p>
+    
+    <p>Que la Luz Sagrada ilumine sus caminos. Comencemos la ceremonia."</p>
+    
+    <p>Los cristales mágicos del salón comienzan a brillar uno tras otro mientras el Altar de Revelación despierta lentamente.</p>
+    
+    <p>La Santa Seraphina extiende ambas manos hacia el Altar de Revelación. Los cristales incrustados en su superficie comienzan a emitir una suave luz blanca.</p>
+    
+    <p><span class="dialogo">Santa Seraphina:</span> "Antes de que sus bendiciones puedan ser reveladas, cada uno de ustedes deberá establecer un vínculo con el Altar. No teman. El proceso es sencillo.</p>
+    
+    <p>Cuando su nombre sea llamado, deberán acercarse y colocar una mano sobre el cristal central. El altar leerá su alma, reconocerá el vínculo formado durante la invocación y despertará la bendición que duerme en su interior.</p>
+    
+    <p>Durante unos instantes podrán sentir calor, frío, presión o una extraña sensación de ingravidez. Cada persona experimenta algo diferente.</p>
+    
+    <p>Una vez completado el proceso, la luz mostrará tres aspectos de su destino. Primero, la rareza de su bendición. Segundo, la categoría a la que pertenece. Y tercero, el nombre de la habilidad que les ha sido otorgada.</p>
+    
+    <p>Después de la revelación, les explicaré el significado de la bendición y cómo utilizarla por primera vez.</p>
+    
+    <p>Sin embargo, recuerden esto. El nombre de una habilidad no revela todos sus secretos. Las bendiciones evolucionan junto a sus portadores. Lo que hoy parece una habilidad común puede convertirse en algo extraordinario en el futuro. Y lo que hoy parece legendario puede terminar siendo inútil si su portador no se esfuerza.</p>
+    
+    <p>Por ello, escuchen con atención las explicaciones, pero no permitan que estas definan sus límites."</p>
+    
+    <p>La Santa señala el cristal central del altar.</p>
+    
+    <p><span class="dialogo">Santa Seraphina:</span> "Cuando escuchen su nombre, avancen sin miedo, coloquen su mano sobre el altar y acepten la bendición que este mundo ha decidido confiarles."</p>
+    
+    <p>La luz del altar aumenta de intensidad mientras las runas antiguas comienzan a girar lentamente alrededor del cristal.</p>
+    
+    <p><span class="dialogo">Santa Seraphina:</span> "Que comience la Ceremonia de Revelación."</p>
+    
+    <p style="text-align: center; color: var(--muted); font-style: italic; margin-top: 40px;">— FIN DEL CAPÍTULO PILOTO —</p>
+  ` 
+}," },
+    { numero: 2, temporada: 1, titulo: "Selección", arco: "Arco 1 — Invocación", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 2: Selección]</p>" },
+    { numero: 3, temporada: 1, titulo: "Conexión", arco: "Arco 1 — Invocación", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 3: Conexión]</p>" },
+    { numero: 4, temporada: 1, titulo: "Comienzo", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 4: Comienzo]</p>" },
+    { numero: 5, temporada: 1, titulo: "Prodigio", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 5: Prodigio]</p>" },
+    { numero: 6, temporada: 1, titulo: "Astraval", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 6: Astraval]</p>" },
+    { numero: 7, temporada: 1, titulo: "Frente", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 7: Frente]</p>" },
+    { numero: 8, temporada: 1, titulo: "Entrenamiento", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 8: Entrenamiento]</p>" },
+    { numero: 9, temporada: 1, titulo: "Teoría", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 9: Teoría]</p>" },
+    { numero: 10, temporada: 1, titulo: "Final", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 10: Final]</p>" },
+    { numero: 11, temporada: 1, titulo: "Magia", arco: "Arco 3 — Magia y Técnicas", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 11: Magia]</p>" },
+    { numero: 12, temporada: 1, titulo: "Despedida", arco: "Arco 3 — Magia y Técnicas", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 12: Despedida]</p>" },
+    { numero: 13, temporada: 1, titulo: "Gremio", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 13: Gremio]</p>" },
+    { numero: 14, temporada: 1, titulo: "Lider", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 14: Lider]</p>" },
+    { numero: 15, temporada: 1, titulo: "Realidad", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 15: Realidad]</p>" },
+    { numero: 16, temporada: 1, titulo: "Sobresfuerzo", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 16: Sobresfuerzo]</p>" },
+    { numero: 17, temporada: 1, titulo: "Hospitalizado", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 17: Hospitalizado]</p>" },
+    { numero: 18, temporada: 1, titulo: "Ente", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 18: Ente]</p>" },
+    { numero: 19, temporada: 1, titulo: "Grieta", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 19: Grieta]</p>" },
+    { numero: 20, temporada: 1, titulo: "¿Verdad?", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 20: ¿Verdad?]</p>" },
+    { numero: 21, temporada: 1, titulo: "Universos", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 21: Universos]</p>" },
+    { numero: 22, temporada: 1, titulo: "Zail", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 22: Zail]</p>" },
+    { numero: 23, temporada: 1, titulo: "Aviso", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 23: Aviso]</p>" },
+    { numero: 24, temporada: 1, titulo: "Devuelta", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 24: Devuelta]</p>" },
+    { numero: "OVA 1", temporada: 1, titulo: "Heyker: Origen del Archimago", arco: "OVA", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DE LA OVA 1: Heyker]</p>" },
+    { numero: 25, temporada: 2, titulo: "Time-lapse", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 25: Time-lapse]</p>" },
+    { numero: 26, temporada: 2, titulo: "Descanso", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 26: Descanso]</p>" },
+    { numero: 27, temporada: 2, titulo: "Respuesta", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 27: Respuesta]</p>" },
+    { numero: 28, temporada: 2, titulo: "Sueño", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 28: Sueño]</p>" },
+    { numero: 29, temporada: 2, titulo: "Análisis", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 29: Análisis]</p>" },
+    { numero: 30, temporada: 2, titulo: "Cringe", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 30: Cringe]</p>" },
+    { numero: 31, temporada: 2, titulo: "Madrugando", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 31: Madrugando]</p>" },
+    { numero: 32, temporada: 2, titulo: "Desayuno", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 32: Desayuno]</p>" },
+    { numero: 33, temporada: 2, titulo: "Drakor", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 33: Drakor]</p>" },
+    { numero: 34, temporada: 2, titulo: "Misión", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 34: Misión]</p>" },
+    { numero: 35, temporada: 2, titulo: "Velocidad", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 35: Velocidad]</p>" },
+    { numero: 36, temporada: 2, titulo: "Problemas", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 36: Problemas]</p>" },
+    { numero: 37, temporada: 2, titulo: "Alerta", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 37: Alerta]</p>" },
+    { numero: 38, temporada: 2, titulo: "Parejita(xd)", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 38: Parejita(xd)]</p>" },
+    { numero: 39, temporada: 2, titulo: "Golems", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 39: Golems]</p>" },
+    { numero: 40, temporada: 2, titulo: "Piedrita", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 40: Piedrita]</p>" },
+    { numero: 41, temporada: 2, titulo: "Nucleo", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 41: Nucleo]</p>" },
+    { numero: 42, temporada: 2, titulo: "Juntos", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 42: Juntos]</p>" },
+    { numero: 43, temporada: 2, titulo: "Camping", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 43: Camping]</p>" },
+    { numero: 44, temporada: 2, titulo: "Contaminación", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 44: Contaminación]</p>" },
+    { numero: 45, temporada: 2, titulo: "Veridian", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 45: Veridian]</p>" },
+    { numero: 46, temporada: 2, titulo: "Vuelo", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 46: Vuelo]</p>" },
+    { numero: 47, temporada: 2, titulo: "Llegada", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 47: Llegada]</p>" },
+    { numero: 48, temporada: 2, titulo: "Otro", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 48: Otro]</p>" },
+    { numero: "OVA 2", temporada: 2, titulo: "Huppija: Origen de Laiz", arco: "OVA", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DE LA OVA 2: Huppija]</p>" }
+  ];
+
+  let capituloActual = 0;
+
+  const estructuraBiblioteca = [
+    { temporada: 1, titulo: "📖 Temporada 1 — Capítulos 1–24 + OVA 1", arcos: [
+      { nombre: "Arco 1 — Invocación (Caps. 1–3)", caps: [1, 2, 3] },
+      { nombre: "Arco 2 — Entrenamiento (Caps. 4–10)", caps: [4, 5, 6, 7, 8, 9, 10] },
+      { nombre: "Arco 3 — Magia y Técnicas (Caps. 11–12)", caps: [11, 12] },
+      { nombre: "Arco 4 — Primeros Pasos (Caps. 13–17)", caps: [13, 14, 15, 16, 17] },
+      { nombre: "Arco 5 — Sueños y Entidades (Caps. 18–24)", caps: [18, 19, 20, 21, 22, 23, 24] },
+      { nombre: "📽️ OVA 1 — Heyker: Origen del Archimago", caps: ["OVA 1"] }
+    ]},
+    { temporada: 2, titulo: "📖 Temporada 2 — Capítulos 25–48 + OVA 2", arcos: [
+      { nombre: "Arco 6 — Nuevos Miembros (Caps. 25–34)", caps: [25, 26, 27, 28, 29, 30, 31, 32, 33, 34] },
+      { nombre: "Arco 7 — Grietas Evolucionando (Caps. 35–39)", caps: [35, 36, 37, 38, 39] },
+      { nombre: "Arco 8 — La Amenaza del Gólem (Caps. 40–44)", caps: [40, 41, 42, 43, 44] },
+      { nombre: "Arco 9 — El Frente y el Híbrido (Caps. 45–48)", caps: [45, 46, 47, 48] },
+      { nombre: "📽️ OVA 2 — Huppija: Origen de Laiz", caps: ["OVA 2"] }
+    ]}
+  ];
+
+  function generarBiblioteca() {
+    const contenedor = document.getElementById('biblioteca-contenido');
+    contenedor.innerHTML = '';
+    estructuraBiblioteca.forEach((temp, idx) => {
+      const bloque = document.createElement('div');
+      bloque.className = 'temporada-bloque';
+      const titulo = document.createElement('div');
+      titulo.className = 'temporada-titulo collapsed';
+      titulo.innerHTML = `<span>${temp.titulo}</span><span class="toggle-icon">▼</span>`;
+      const contenido = document.createElement('div');
+      contenido.className = 'temporada-contenido collapsed';
+      contenido.id = `temporada-contenido-${idx}`;
+      let htmlContenido = '';
+      temp.arcos.forEach(arco => {
+        htmlContenido += `<div class="arco-bloque"><h3 class="arco-titulo">${arco.nombre}</h3><div class="arco-lista">`;
+        arco.caps.forEach(num => {
+          const cap = capitulos.find(c => c.numero == num);
+          if (cap) htmlContenido += `<div class="cap-item" onclick="abrirCapitulo('${cap.numero}')"><div class="cap-num">Cap. ${cap.numero}</div><div class="cap-nombre">${cap.titulo}</div></div>`;
+        });
+        htmlContenido += `</div></div>`;
+      });
+      contenido.innerHTML = htmlContenido;
+      titulo.addEventListener('click', () => {
+        titulo.classList.toggle('collapsed');
+        contenido.classList.toggle('collapsed');
+      });
+      bloque.appendChild(titulo);
+      bloque.appendChild(contenido);
+      contenedor.appendChild(bloque);
     });
-  });
+  }
+
+  function irASeccion(id) {
+    cerrarTodo();
+    setTimeout(() => {
+      const elem = document.getElementById(id);
+      if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
+
+  function cerrarTodo() {
+    document.getElementById('lector-view').classList.remove('active');
+    document.getElementById('biblioteca-view').classList.remove('active');
+  }
+
+  function abrirBiblioteca() {
+    cerrarTodo();
+    generarBiblioteca();
+    document.getElementById('biblioteca-view').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function cerrarBiblioteca() {
+    document.getElementById('biblioteca-view').classList.remove('active');
+  }
+
+  function abrirCapitulo(num) {
+    const index = capitulos.findIndex(c => c.numero == num);
+    if (index === -1) return;
+    capituloActual = index;
+    const cap = capitulos[index];
+    document.getElementById('lector-title-display').innerText = `Cap. ${cap.numero}: ${cap.titulo}`;
+    document.getElementById('btn-prev').disabled = capituloActual === 0;
+    document.getElementById('btn-next').disabled = capituloActual === capitulos.length - 1;
+    const totalCaps = capitulos.length;
+    const numeroActual = capituloActual + 1;
+    document.getElementById('lector-texto').innerHTML = `
+      <h2>Capítulo ${cap.numero}: ${cap.titulo}</h2>
+      <div class="capitulo-meta">${cap.arco} · Temporada ${cap.temporada}</div>
+      ${cap.texto}
+      <div class="lector-separador"></div>
+      <p class="lector-fin-texto">— Fin del capítulo ${cap.numero} —</p>
+      <div class="lector-footer">
+        <button class="lector-btn" onclick="capituloAnterior()" ${capituloActual === 0 ? 'disabled' : ''}>◀️ Capítulo Anterior</button>
+        <div class="lector-footer-info"><strong>Cap. ${numeroActual}</strong> de <strong>${totalCaps}</strong></div>
+        <button class="lector-btn" onclick="capituloSiguiente()" ${capituloActual === capitulos.length - 1 ? 'disabled' : ''}>Siguiente ▶️</button>
+      </div>
+      <div class="lector-footer" style="margin-top: 15px; background: transparent; border: 1px dashed var(--line);">
+        <button class="lector-btn" style="width: 100%;" onclick="volverABiblioteca()">📑 Volver a la Biblioteca</button>
+      </div>`;
+    document.getElementById('biblioteca-view').classList.remove('active');
+    document.getElementById('lector-view').classList.add('active');
+    document.getElementById('lector-view').scrollTop = 0;
+  }
+
+  function capituloAnterior() {
+    if (capituloActual > 0) abrirCapitulo(capitulos[capituloActual - 1].numero);
+  }
+
+  function capituloSiguiente() {
+    if (capituloActual < capitulos.length - 1) abrirCapitulo(capitulos[capituloActual + 1].numero);
+  }
+
+  function volverABiblioteca() {
+    document.getElementById('lector-view').classList.remove('active');
+    document.getElementById('biblioteca-view').classList.add('active');
+  }
+
+  generarBiblioteca();
 </script>
 </body>
 </html>
