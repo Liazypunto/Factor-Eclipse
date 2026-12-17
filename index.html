@@ -242,4 +242,293 @@
         <article class="card"><h3>Alice Evergarden — Maestra del Gremio</h3><p>Edad: 23 años · Afinidad: Fuego · Arma: Estoque mágico.<br>Hija del antiguo líder del gremio. Heredó el cargo tras la muerte de su padre. Tiene un interés romántico mutuo aún no declarado con Liaz.</p></article>
         <article class="card"><h3>Heyker — Archimago</h3><p>Edad: 23 años · Altura: 1.85 m · Afinidades: Fuego, Viento y Rayo.<br>El Archimago más joven de la historia de Astraval. Huérfano de guerra, ingresó a la Academia Arcana a los 8 años y fue nombrado Archimago a los 17.</p></article>
         <article class="card"><h3>Seraphina — Santa</h3><p>Cargo: Santa del Reino de Astraval · Afinidad: Luz Sagrada.<br>Domina la curación avanzada, la purificación y las barreras defensivas de alto nivel. Dirige el Santuario de la Luz.</p></article>
-        <article class="card"><h3>Gareth Valemont — General</h3><p>Cargo: Gran General de Astraval.<br>Supervisó el entrenamiento inicial de Factor Eclipse y fue
+        <article class="card"><h3>Gareth Valemont — General</h3><p>Cargo: Gran General de Astraval.<br>Supervisó el entrenamiento inicial de Factor Eclipse y fue responsable del ascenso de Heyker a Archimago.</p></article>
+      </div>
+      <h3 style="margin-top:28px">🟪 Antagonistas y entidades</h3>
+      <div class="grid">
+        <article class="card"><h3>🟣 Zail — La Sombra de Liaz</h3><p>Naturaleza: Entidad interdimensional · Anomalía. Rareza: Incalculable.<br>Versión alternativa de Liaz procedente de otro universo. Perdió todo en su mundo original y aprendió a viajar entre dimensiones. Elarion es el octavo universo que visita.</p></article>
+        <article class="card"><h3>🧛 Laiz Huppija — El Híbrido</h3><p>Naturaleza: Vampiro / no-muerto híbrido · Anomalía dimensional.<br>Miembro menor del Clan Huppija. Tras ser maldecido por el nigromante ancestral "The Master", su sangre vampírica y la muerte impuesta coexisten en él.</p></article>
+      </div>
+    </section>
+
+    <section id="capitulos">
+      <h2 class="section-title">📚 Capítulos y temporadas</h2>
+      <p class="section-intro">48 capítulos publicados y 2 OVAs. Accede a la biblioteca de lectura para explorar los arcos y abrir el lector integrado.</p>
+      <p class="muted">Usa el botón <b>"📚 Leer ahora"</b> en la parte superior o el enlace <b>"📚 Biblioteca"</b> del menú para abrir el lector.</p>
+    </section>
+  </main>
+  <footer><div class="footer-title">FACTOR ECLIPSE</div><p>Wiki creada por Liaz · Universo original de Factor Eclipse</p></footer>
+</div>
+
+<!-- ============ VISTA BIBLIOTECA ============ -->
+<div id="biblioteca-view">
+  <div class="biblioteca-header">
+    <span class="biblioteca-title">📚 BIBLIOTECA · FACTOR ECLIPSE</span>
+    <button class="biblioteca-close" onclick="cerrarBiblioteca()">✕ Cerrar</button>
+  </div>
+  <div class="biblioteca-content" id="biblioteca-contenido"></div>
+</div>
+
+<!-- ============ VISTA LECTOR ============ -->
+<div id="lector-view">
+  <div class="lector-header">
+    <button class="lector-btn" onclick="volverABiblioteca()">📑 Biblioteca</button>
+    <span class="lector-title" id="lector-title-display">Capítulo 1</span>
+    <div class="lector-controls">
+      <button class="lector-btn" id="btn-prev" onclick="capituloAnterior()">◀️ Anterior</button>
+      <button class="lector-btn" id="btn-next" onclick="capituloSiguiente()">Siguiente ▶️</button>
+    </div>
+  </div>
+  <div class="lector-content" id="lector-texto"></div>
+</div>
+
+<script>
+  // ========================================================================
+  // BASE DE DATOS DE CAPÍTULOS
+  // ========================================================================
+  const capitulos = [
+    { 
+      numero: 1, 
+      temporada: 1, 
+      titulo: "Invocados?", 
+      arco: "Arco 1 — Invocación", 
+      texto: `
+        <p>Todo inició un día común y corriente como cualquier otro, acostado en mi cuarto mientras hablaba con JD y Deivi sobre qué harían si fueran a un isekai.</p>
+        <p><span class="dialogo">Liaz:</span> ¿Si fueran mandados a un isekai, qué poder querían y qué sería lo primero que harían?</p>
+        <p><span class="dialogo">Deivi:</span> Estaría bueno alguna habilidad de teletransporte. Mientras vaya volviéndome más fuerte, tenga nuevas formas de teletransportar.</p>
+        <p><span class="dialogo">JD:</span> Yo con matar todo de un golpe me conformo, tipo Saitama.</p>
+        <p><span class="dialogo">Liaz:</span> Sí, suena bueno, pero ¿solo piensas en pelea? ¿Qué tal la historia y todo el trasfondo?</p>
+        <p><span class="dialogo">JD:</span> Como no veo mucho isekai no pensé en eso, pero sí estaría bien saber un poco.</p>
+        <p><span class="dialogo">Deivi:</span> Ojalá pudiera estar en uno así, dejo la tal chamba.</p>
+        <p>De repente, algo comenzó a brillar debajo de mí y sentía un calor provenir de él. Una luz comenzó a iluminar todo el cuarto y cerré los ojos. Cuando abrí los ojos, estaba en una sala espaciosa con muchas personas alrededor. Al frente, un hombre mayor sentado en un trono.</p>
+        <p>Un hombre alto con armadura oscura da un paso al frente. Las capas de los nobles y los magos quedan atrás mientras el silencio invade la sala de invocación. Su voz es firme, grave y acostumbrada a dar órdenes en campos de batalla.</p>
+        <p><span class="dialogo">General Gareth:</span> "Héroes invocados, escuchen atentamente. Mi nombre es Gareth Valemont, Gran General del Reino de Astraval y comandante supremo de sus ejércitos. Antes de cualquier otra cosa, responderé la pregunta que todos tienen en mente. Sí. Han sido arrancados de su mundo y traídos a este. Y no, no sabemos cómo devolverlos a casa.</p>
+        <p>Si alguno esperaba una disculpa, no la recibirán de mí. Porque la situación de este reino no nos permite el lujo de lamentarnos.</p>
+        <p>Hace veintisiete años apareció una calamidad conocida como la Marea del Vacío. Al principio fue un problema lejano. Un bosque perdido. Una aldea aislada. Hoy ha consumido tres reinos completos. Donde el Vacío avanza, la tierra muere, los animales desaparecen, la magia se vuelve inestable y quienes sobreviven terminan huyendo hasta que no queda ningún lugar al que escapar.</p>
+        <p>Nuestros sabios, magos y sacerdotes dedicaron décadas a buscar una solución. Fracasaron. Nuestros ejércitos lucharon contra ello. También fracasaron.</p>
+        <p>Finalmente descubrimos una verdad que cambió todo. Los habitantes de este mundo no poseen la capacidad necesaria para enfrentar la raíz del problema. Pero los individuos nacidos más allá de nuestro mundo sí. Por eso fueron convocados. No porque sean elegidos por los dioses. No porque sean héroes legendarios. Sino porque poseen una posibilidad que nosotros no tenemos. Una posibilidad de sobrevivir.</p>
+        <p>Dentro de unos momentos descubrirán las habilidades que les han sido otorgadas. Algunos recibirán talentos para el combate, otros dominarán la magia, algunos tendrán capacidades de apoyo, otros desarrollarán dones especiales y algunos obtendrán habilidades de producción y creación.</p>
+        <p>Escúchenme bien. Ninguna de ellas es inútil. Un hombre capaz de producir alimentos puede salvar una ciudad. Un herrero puede equipar un ejército. Un explorador puede evitar una masacre. Y un guerrero puede ganar una batalla. Este reino necesita a todos. No hemos arriesgado recursos imposibles para invocar únicamente soldados. Hemos invocado personas capaces de cambiar el destino del continente.</p>
+        <p>Su misión será simple de explicar, pero difícil de cumplir. Explorarán Elarion, crecerán en fuerza, descubrirán el origen de la Marea del Vacío, localizarán las Siete Torres Selladas y restaurarán el Corazón del Mundo.</p>
+        <p>Si fracasan, Astraval caerá. Los reinos vecinos caerán. Y eventualmente no quedará nada que salvar.</p>
+        <p>Su Majestad, el Rey Althur, ha ordenado que reciban protección, educación y recursos iniciales. Sin embargo, nadie será obligado a luchar. El reino no encadenará a quienes ha convocado.</p>
+        <p>Pero entiendan algo. Desde el instante en que llegaron aquí, su destino quedó ligado al nuestro. Si este mundo perece, ustedes perecerán junto a él.</p>
+        <p>Así que les haré una pregunta que ningún rey, noble o sacerdote puede responder por ustedes. ¿Permanecerán como espectadores o lucharán por el futuro de este mundo? Sea cual sea su decisión, la historia de Elarion recordará este día. El día en que llegaron los Invocados."</p>
+        <p>El general golpea el suelo con el extremo de su espada ceremonial.</p>
+        <p>"Bienvenidos al Reino de Astraval. Y bienvenidos a la guerra."</p>
+        <p><span class="narrador">Liaz: (¿y este loco?)...</span></p>
+        <p><span class="dialogo">Jota:</span> Si las opciones son pelear o quedarse a pudrirse ya todo está decidido.</p>
+        <p><span class="dialogo">Ragda:</span> Sí, creo que es más que obvio que pelearemos.</p>
+        <p><span class="dialogo">Deivi:</span> Uff, poder potente que me haga invencible y luego lucirme, estoy dentro.</p>
+        <p>Tras finalizar el discurso del General Gareth, los nobles presentes inclinan la cabeza de inmediato. Un hombre de cabello rubio dorado y porte imponente avanza acompañado por varios caballeros reales. Una corona de plata descansa sobre su cabeza.</p>
+        <p><span class="dialogo">Rey Althur:</span> "Invocados de otro mundo. Soy Althur Von Astraval, decimocuarto rey de este reino. Antes de cualquier otra cosa, deseo darles la bienvenida.</p>
+        <p>Sé que muchos de ustedes sienten miedo, confusión o incluso enojo. Ser arrancados de su hogar es algo que ninguna persona debería experimentar. Por ello, como rey de Astraval, les ofrezco mis disculpas.</p>
+        <p>Sin embargo, también les hablo con sinceridad. La supervivencia de nuestro pueblo exigió decisiones desesperadas. No hubo otro camino que pudiéramos tomar.</p>
+        <p>Aun así, no los considero herramientas, ni armas destinadas a librar nuestras batallas. Son nuestros invitados. Y mientras permanezcan en Astraval, recibirán protección, alimento, alojamiento y educación sobre este mundo.</p>
+        <p>No les exigiré lealtad inmediata. No les pediré que arriesguen sus vidas en este instante. Lo único que solicito es que observen este mundo con sus propios ojos antes de decidir cuál será su camino.</p>
+        <p>Algunos de ustedes se convertirán en aventureros. Otros en eruditos. Algunos protegerán a los inocentes. Y otros encontrarán un propósito completamente distinto.</p>
+        <p>Sea cual sea su elección, deseo que tengan la oportunidad de tomarla por ustedes mismos.</p>
+        <p>Ahora, ha llegado el momento de recibir las bendiciones que este mundo les otorgará. Que los dioses guíen sus destinos."</p>
+        <p>El rey retrocede unos pasos y se coloca junto a su trono. En ese momento, una suave luz plateada comienza a llenar el salón.</p>
+        <p>Desde el extremo opuesto de la sala aparece una joven vestida con túnicas blancas y detalles azul celeste. Su presencia hace que el aire parezca más ligero. Incluso los caballeros más veteranos bajan la mirada con respeto.</p>
+        <p>La mujer realiza una breve reverencia hacia el rey antes de dirigirse a los invocados.</p>
+        <p><span class="dialogo">Santa Seraphina:</span> "Saludos, héroes. Mi nombre es Seraphina. Soy la Santa del Santuario de la Luz y la encargada de interpretar las bendiciones concedidas por los dioses.</p>
+        <p>Dentro de unos instantes, la Bendición del Destino revelará el talento que cada uno de ustedes posee.</p>
+        <p>No teman si su habilidad parece modesta. No se decepcionen si otro recibe una rareza superior a la suya.</p>
+        <p>Los dioses no otorgan poder según el valor de una persona. Otorgan posibilidades.</p>
+        <p>A lo largo de la historia, héroes con dones comunes han cambiado el mundo. Y también han existido portadores de bendiciones legendarias que jamás dejaron huella alguna.</p>
+        <p>Por ello, no comparen sus destinos con los de quienes los rodean. Concéntrense únicamente en desarrollar el camino que les ha sido otorgado.</p>
+        <p>Cuando sus nombres sean llamados, acérquense al Altar de Revelación. La luz mostrará su rareza. Después revelará la categoría de su bendición. Y finalmente anunciará el nombre de su habilidad.</p>
+        <p>Que la Luz Sagrada ilumine sus caminos. Comencemos la ceremonia."</p>
+        <p>Los cristales mágicos del salón comienzan a brillar uno tras otro mientras el Altar de Revelación despierta lentamente.</p>
+        <p>La Santa Seraphina extiende ambas manos hacia el Altar de Revelación. Los cristales incrustados en su superficie comienzan a emitir una suave luz blanca.</p>
+        <p><span class="dialogo">Santa Seraphina:</span> "Antes de que sus bendiciones puedan ser reveladas, cada uno de ustedes deberá establecer un vínculo con el Altar.</p>
+        <p>No teman. El proceso es sencillo.</p>
+        <p>Cuando su nombre sea llamado, deberán acercarse y colocar una mano sobre el cristal central.</p>
+        <p>El altar leerá su alma, reconocerá el vínculo formado durante la invocación y despertará la bendición que duerme en su interior.</p>
+        <p>Durante unos instantes podrán sentir calor, frío, presión o una extraña sensación de ingravidez. Cada persona experimenta algo diferente.</p>
+        <p>Una vez completado el proceso, la luz mostrará tres aspectos de su destino. Primero, la rareza de su bendición. Segundo, la categoría a la que pertenece. Y tercero, el nombre de la habilidad que les ha sido otorgada.</p>
+        <p>Después de la revelación, les explicaré el significado de la bendición y cómo utilizarla por primera vez.</p>
+        <p>Sin embargo, recuerden esto. El nombre de una habilidad no revela todos sus secretos. Las bendiciones evolucionan junto a sus portadores. Lo que hoy parece una habilidad común puede convertirse en algo extraordinario en el futuro. Y lo que hoy parece legendario puede terminar siendo inútil si su portador no se esfuerza. Por ello, escuchen con atención las explicaciones, pero no permitan que estas definan sus límites."</p>
+        <p>La Santa señala el cristal central del altar.</p>
+        <p><span class="dialogo">Santa Seraphina:</span> "Cuando escuchen su nombre, avancen sin miedo, coloquen su mano sobre el altar y acepten la bendición que este mundo ha decidido confiarles."</p>
+        <p>La luz del altar aumenta de intensidad mientras las runas antiguas comienzan a girar lentamente alrededor del cristal.</p>
+        <p><span class="dialogo">Santa Seraphina:</span> "Que comience la Ceremonia de Revelación."</p>
+        <p style="text-align: center; color: var(--muted); font-style: italic; margin-top: 40px;">— FIN DEL CAPÍTULO PILOTO —</p>
+      ` 
+    },
+    { numero: 2, temporada: 1, titulo: "Selección", arco: "Arco 1 — Invocación", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 2: Selección]</p>" },
+    { numero: 3, temporada: 1, titulo: "Conexión", arco: "Arco 1 — Invocación", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 3: Conexión]</p>" },
+    { numero: 4, temporada: 1, titulo: "Comienzo", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 4: Comienzo]</p>" },
+    { numero: 5, temporada: 1, titulo: "Prodigio", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 5: Prodigio]</p>" },
+    { numero: 6, temporada: 1, titulo: "Astraval", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 6: Astraval]</p>" },
+    { numero: 7, temporada: 1, titulo: "Frente", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 7: Frente]</p>" },
+    { numero: 8, temporada: 1, titulo: "Entrenamiento", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 8: Entrenamiento]</p>" },
+    { numero: 9, temporada: 1, titulo: "Teoría", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 9: Teoría]</p>" },
+    { numero: 10, temporada: 1, titulo: "Final", arco: "Arco 2 — Entrenamiento", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 10: Final]</p>" },
+    { numero: 11, temporada: 1, titulo: "Magia", arco: "Arco 3 — Magia y Técnicas", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 11: Magia]</p>" },
+    { numero: 12, temporada: 1, titulo: "Despedida", arco: "Arco 3 — Magia y Técnicas", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 12: Despedida]</p>" },
+    { numero: 13, temporada: 1, titulo: "Gremio", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 13: Gremio]</p>" },
+    { numero: 14, temporada: 1, titulo: "Lider", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 14: Lider]</p>" },
+    { numero: 15, temporada: 1, titulo: "Realidad", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 15: Realidad]</p>" },
+    { numero: 16, temporada: 1, titulo: "Sobresfuerzo", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 16: Sobresfuerzo]</p>" },
+    { numero: 17, temporada: 1, titulo: "Hospitalizado", arco: "Arco 4 — Primeros Pasos", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 17: Hospitalizado]</p>" },
+    { numero: 18, temporada: 1, titulo: "Ente", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 18: Ente]</p>" },
+    { numero: 19, temporada: 1, titulo: "Grieta", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 19: Grieta]</p>" },
+    { numero: 20, temporada: 1, titulo: "¿Verdad?", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 20: ¿Verdad?]</p>" },
+    { numero: 21, temporada: 1, titulo: "Universos", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 21: Universos]</p>" },
+    { numero: 22, temporada: 1, titulo: "Zail", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 22: Zail]</p>" },
+    { numero: 23, temporada: 1, titulo: "Aviso", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 23: Aviso]</p>" },
+    { numero: 24, temporada: 1, titulo: "Devuelta", arco: "Arco 5 — Sueños y Entidades", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 24: Devuelta]</p>" },
+    { numero: "OVA 1", temporada: 1, titulo: "Heyker: Origen del Archimago", arco: "OVA", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DE LA OVA 1: Heyker]</p>" },
+    { numero: 25, temporada: 2, titulo: "Time-lapse", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 25: Time-lapse]</p>" },
+    { numero: 26, temporada: 2, titulo: "Descanso", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 26: Descanso]</p>" },
+    { numero: 27, temporada: 2, titulo: "Respuesta", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 27: Respuesta]</p>" },
+    { numero: 28, temporada: 2, titulo: "Sueño", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 28: Sueño]</p>" },
+    { numero: 29, temporada: 2, titulo: "Análisis", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 29: Análisis]</p>" },
+    { numero: 30, temporada: 2, titulo: "Cringe", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 30: Cringe]</p>" },
+    { numero: 31, temporada: 2, titulo: "Madrugando", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 31: Madrugando]</p>" },
+    { numero: 32, temporada: 2, titulo: "Desayuno", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 32: Desayuno]</p>" },
+    { numero: 33, temporada: 2, titulo: "Drakor", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 33: Drakor]</p>" },
+    { numero: 34, temporada: 2, titulo: "Misión", arco: "Arco 6 — Nuevos Miembros", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 34: Misión]</p>" },
+    { numero: 35, temporada: 2, titulo: "Velocidad", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 35: Velocidad]</p>" },
+    { numero: 36, temporada: 2, titulo: "Problemas", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 36: Problemas]</p>" },
+    { numero: 37, temporada: 2, titulo: "Alerta", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 37: Alerta]</p>" },
+    { numero: 38, temporada: 2, titulo: "Parejita(xd)", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 38: Parejita(xd)]</p>" },
+    { numero: 39, temporada: 2, titulo: "Golems", arco: "Arco 7 — Grietas Evolucionando", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 39: Golems]</p>" },
+    { numero: 40, temporada: 2, titulo: "Piedrita", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 40: Piedrita]</p>" },
+    { numero: 41, temporada: 2, titulo: "Nucleo", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 41: Nucleo]</p>" },
+    { numero: 42, temporada: 2, titulo: "Juntos", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 42: Juntos]</p>" },
+    { numero: 43, temporada: 2, titulo: "Camping", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 43: Camping]</p>" },
+    { numero: 44, temporada: 2, titulo: "Contaminación", arco: "Arco 8 — La Amenaza del Gólem", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 44: Contaminación]</p>" },
+    { numero: 45, temporada: 2, titulo: "Veridian", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 45: Veridian]</p>" },
+    { numero: 46, temporada: 2, titulo: "Vuelo", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 46: Vuelo]</p>" },
+    { numero: 47, temporada: 2, titulo: "Llegada", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 47: Llegada]</p>" },
+    { numero: 48, temporada: 2, titulo: "Otro", arco: "Arco 9 — El Frente y el Híbrido", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DEL CAPÍTULO 48: Otro]</p>" },
+    { numero: "OVA 2", temporada: 2, titulo: "Huppija: Origen de Laiz", arco: "OVA", texto: "<p>[ESPACIO RESERVADO PARA EL TEXTO DE LA OVA 2: Huppija]</p>" }
+  ];
+
+  let capituloActual = 0;
+
+  const estructuraBiblioteca = [
+    { temporada: 1, titulo: "📖 Temporada 1 — Capítulos 1–24 + OVA 1", arcos: [
+      { nombre: "Arco 1 — Invocación (Caps. 1–3)", caps: [1, 2, 3] },
+      { nombre: "Arco 2 — Entrenamiento (Caps. 4–10)", caps: [4, 5, 6, 7, 8, 9, 10] },
+      { nombre: "Arco 3 — Magia y Técnicas (Caps. 11–12)", caps: [11, 12] },
+      { nombre: "Arco 4 — Primeros Pasos (Caps. 13–17)", caps: [13, 14, 15, 16, 17] },
+      { nombre: "Arco 5 — Sueños y Entidades (Caps. 18–24)", caps: [18, 19, 20, 21, 22, 23, 24] },
+      { nombre: "📽️ OVA 1 — Heyker: Origen del Archimago", caps: ["OVA 1"] }
+    ]},
+    { temporada: 2, titulo: "📖 Temporada 2 — Capítulos 25–48 + OVA 2", arcos: [
+      { nombre: "Arco 6 — Nuevos Miembros (Caps. 25–34)", caps: [25, 26, 27, 28, 29, 30, 31, 32, 33, 34] },
+      { nombre: "Arco 7 — Grietas Evolucionando (Caps. 35–39)", caps: [35, 36, 37, 38, 39] },
+      { nombre: "Arco 8 — La Amenaza del Gólem (Caps. 40–44)", caps: [40, 41, 42, 43, 44] },
+      { nombre: "Arco 9 — El Frente y el Híbrido (Caps. 45–48)", caps: [45, 46, 47, 48] },
+      { nombre: "📽️ OVA 2 — Huppija: Origen de Laiz", caps: ["OVA 2"] }
+    ]}
+  ];
+
+  function generarBiblioteca() {
+    const contenedor = document.getElementById('biblioteca-contenido');
+    contenedor.innerHTML = '';
+    estructuraBiblioteca.forEach((temp, idx) => {
+      const bloque = document.createElement('div');
+      bloque.className = 'temporada-bloque';
+      const titulo = document.createElement('div');
+      titulo.className = 'temporada-titulo collapsed';
+      titulo.innerHTML = `<span>${temp.titulo}</span><span class="toggle-icon">▼</span>`;
+      const contenido = document.createElement('div');
+      contenido.className = 'temporada-contenido collapsed';
+      contenido.id = `temporada-contenido-${idx}`;
+      let htmlContenido = '';
+      temp.arcos.forEach(arco => {
+        htmlContenido += `<div class="arco-bloque"><h3 class="arco-titulo">${arco.nombre}</h3><div class="arco-lista">`;
+        arco.caps.forEach(num => {
+          const cap = capitulos.find(c => c.numero == num);
+          if (cap) htmlContenido += `<div class="cap-item" onclick="abrirCapitulo('${cap.numero}')"><div class="cap-num">Cap. ${cap.numero}</div><div class="cap-nombre">${cap.titulo}</div></div>`;
+        });
+        htmlContenido += `</div></div>`;
+      });
+      contenido.innerHTML = htmlContenido;
+      titulo.addEventListener('click', () => {
+        titulo.classList.toggle('collapsed');
+        contenido.classList.toggle('collapsed');
+      });
+      bloque.appendChild(titulo);
+      bloque.appendChild(contenido);
+      contenedor.appendChild(bloque);
+    });
+  }
+
+  function irASeccion(id) {
+    cerrarTodo();
+    setTimeout(() => {
+      const elem = document.getElementById(id);
+      if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
+
+  function cerrarTodo() {
+    document.getElementById('lector-view').classList.remove('active');
+    document.getElementById('biblioteca-view').classList.remove('active');
+  }
+
+  function abrirBiblioteca() {
+    console.log("✅ Botón 'Leer ahora' presionado correctamente");
+    cerrarTodo();
+    generarBiblioteca();
+    document.getElementById('biblioteca-view').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function cerrarBiblioteca() {
+    document.getElementById('biblioteca-view').classList.remove('active');
+  }
+
+  function abrirCapitulo(num) {
+    const index = capitulos.findIndex(c => c.numero == num);
+    if (index === -1) return;
+    capituloActual = index;
+    const cap = capitulos[index];
+    document.getElementById('lector-title-display').innerText = `Cap. ${cap.numero}: ${cap.titulo}`;
+    document.getElementById('btn-prev').disabled = capituloActual === 0;
+    document.getElementById('btn-next').disabled = capituloActual === capitulos.length - 1;
+    const totalCaps = capitulos.length;
+    const numeroActual = capituloActual + 1;
+    document.getElementById('lector-texto').innerHTML = `
+      <h2>Capítulo ${cap.numero}: ${cap.titulo}</h2>
+      <div class="capitulo-meta">${cap.arco} · Temporada ${cap.temporada}</div>
+      ${cap.texto}
+      <div class="lector-separador"></div>
+      <p class="lector-fin-texto">— Fin del capítulo ${cap.numero} —</p>
+      <div class="lector-footer">
+        <button class="lector-btn" onclick="capituloAnterior()" ${capituloActual === 0 ? 'disabled' : ''}>◀️ Capítulo Anterior</button>
+        <div class="lector-footer-info"><strong>Cap. ${numeroActual}</strong> de <strong>${totalCaps}</strong></div>
+        <button class="lector-btn" onclick="capituloSiguiente()" ${capituloActual === capitulos.length - 1 ? 'disabled' : ''}>Siguiente ▶️</button>
+      </div>
+      <div class="lector-footer" style="margin-top: 15px; background: transparent; border: 1px dashed var(--line);">
+        <button class="lector-btn" style="width: 100%;" onclick="volverABiblioteca()">📑 Volver a la Biblioteca</button>
+      </div>`;
+    document.getElementById('biblioteca-view').classList.remove('active');
+    document.getElementById('lector-view').classList.add('active');
+    document.getElementById('lector-view').scrollTop = 0;
+  }
+
+  function capituloAnterior() {
+    if (capituloActual > 0) abrirCapitulo(capitulos[capituloActual - 1].numero);
+  }
+
+  function capituloSiguiente() {
+    if (capituloActual < capitulos.length - 1) abrirCapitulo(capitulos[capituloActual + 1].numero);
+  }
+
+  function volverABiblioteca() {
+    document.getElementById('lector-view').classList.remove('active');
+    document.getElementById('biblioteca-view').classList.add('active');
+  }
+
+  // Inicializar la biblioteca al cargar
+  generarBiblioteca();
+</script>
+</body>
+</html>
